@@ -1,0 +1,11 @@
+Room background music
+A Small Fire Will Do (Calming Loop)
+Cal McEachern (Trex0n), 2021
+Work and original WAV: https://opengameart.org/content/a-small-fire-will-do-calming-loop
+Author's CC0 dedication: https://creativecommons.org/publicdomain/zero/1.0/
+Full-length AAC conversion of the author's stereo WAV for local game playback.
+
+Collection cue
+捏捏排排坐 (Lineup), 3.0 seconds
+Original synthesized melody, wood mallets and bass. No third-party samples.
+Source: phase2/concepts/room-music/make_cues.py, cue c-lineup.

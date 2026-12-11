@@ -1,0 +1,9 @@
+{
+  "corner": [1.835, 4.125, -2.216],
+  "cornerHandle": [0.062, -0.009, 0],
+  "levelStartX": 1.55,
+  "turnRadius": 0.15,
+  "bedroomRailX": 1.31,
+  "bedroomRailEndZ": -4,
+  "upperLift": 0.10
+}

@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f4ec"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22><text y=%2232%22 font-size=%2232%22>☁️</text></svg>"><title>寻软小屋 · 找到一点好心情</title><style>:root{--bg:#f8f5ed;--paper:#fffdf8;--ink:#5d5549;--muted:#a39987;--line:#eae4d7;--green:#8b9e7a;--pink:#e5b3aa;--shadow:0 18px 50px #77624b0b}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 38% 0,#fffdf6,var(--bg) 62%);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:14px}button,a{ -webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;border:0;cursor:pointer}button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #a5b38d;outline-offset:4px}button:disabled{cursor:default;opacity:.5}.shell{max-width:1510px;margin:auto;padding:25px 42px 15px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:38px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}.brand-icon{display:grid;place-items:center;width:43px;height:43px;background:#dce2ce;border-radius:15px;font-size:31px;color:#83966d;box-shadow:inset 0 1px 2px #fff9}.brand strong{display:block;font-size:21px;letter-spacing:3px;font-weight:650}.brand small{font-size:9px;letter-spacing:1.6px;color:#b2a58f}.top-controls{display:flex;align-items:center;gap:10px}.local-badge{font-size:10px;border:1px solid var(--line);border-radius:99px;padding:7px 10px;color:#aaa08d}.icon-btn{width:35px;height:35px;border-radius:50%;background:var(--paper);border:1px solid var(--line);font-size:18px}.quiet-btn{background:transparent;border:1px solid var(--line);padding:10px 13px;border-radius:11px;font-size:11px;color:#9a8e7c}.quiet-btn:hover{background:#eee7d9}main{position:relative;min-height:700px}.eyebrow{font-size:9px;letter-spacing:2px;font-weight:600;color:#abac92;margin:0 0 10px}.intro-line{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px}.intro-line h1{font-size:28px;letter-spacing:.5px;margin:0 0 10px;font-weight:600}.intro-line p:not(.eyebrow){color:#a49b8a;font-size:12px;margin:0;line-height:1.8}.room-label{display:flex;align-items:center;gap:11px;padding-right:11px;color:#968b76;font-size:12px}.room-label>span{font-family:Georgia,serif;color:#ccc2aa;font-size:39px;line-height:1}.room-label small{font-size:9px;color:#b6ab96;display:block;margin-top:5px}.play-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:22px}.room-card{border:1px solid var(--line);border-radius:23px;box-shadow:var(--shadow);background:#fcfaf3;overflow:hidden}.room-topline{height:55px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid #eee8dc;font-size:10px;color:#a89b82}.room-topline i{display:inline-block;height:6px;width:6px;border-radius:50%;background:#a5b38f;margin-right:6px}.room-topline strong{font-weight:500;color:#8e826c;flex:1}.room-topline>span:last-child{font-family:Georgia,serif;font-size:20px;color:#9caa83}#room{display:block;width:100%;max-height:690px;min-height:330px;background:radial-gradient(ellipse,#fffdf7,#fcfaf3);isolation:isolate}.room-bottom{padding:14px 20px 16px;display:flex;align-items:center;gap:8px;font-size:10px;color:#a69b88;min-height:49px;border-top:1px solid #eee8dc}.room-bottom>span:nth-child(2){flex:1}.keycap{display:grid;place-items:center;background:#f3eee1;border:1px solid #e6decb;border-radius:5px;width:21px;height:18px;font-size:11px}.text-btn{background:none;text-decoration:underline;text-underline-offset:4px;color:#879474;font-size:10px;padding:0}.room-object,.hidden-toy{cursor:pointer;outline:none;transition:filter .2s}.room-object:hover,.room-object:focus-visible{filter:drop-shadow(0 0 5px #fcfff4) drop-shadow(0 0 2px #81966b)}.room-object:focus-visible{outline:2px dashed #81966b;outline-offset:5px}.hidden-toy{visibility:hidden;pointer-events:none}.hidden-toy.visible{visibility:visible;pointer-events:auto;filter:drop-shadow(0 0 7px #fff5c0);animation:soft-pulse 2.5s ease-in-out infinite}.hidden-toy:focus-visible{outline:3px solid #8d9e72;outline-offset:6px}.cushion-move,.cabinet-door,.box-lid,.book-move,.can-move,.broom-move,.plant-move,.curtain-fabric,.lamp-light,.plant-flowers,.dust-patch{transition:transform .6s cubic-bezier(.25,.7,.25,1),opacity .5s;transform-box:fill-box;transform-origin:center}.room-object[data-open=true] .cushion-move{transform:translate(112px,5px) rotate(15deg)}.room-object[data-open=true] .cabinet-door{transform:translate(-112px,7px) skewY(-8deg) scaleX(.66);transform-origin:left center}.room-object[data-open=true] .box-lid{transform:translate(-19px,-64px) rotate(-15deg)}.room-object[data-open=true] .book-move{transform:translate(-47px,4px) rotate(-13deg)}.room-object[data-open=true] .curtain-fabric{transform:scaleX(1.22)}.room-object[data-open=true] .lamp-light{opacity:.65}.room-object[data-open=true] .can-move{transform:translate(-10px,-17px) rotate(-12deg)}.room-object[data-open=true] .broom-move{transform:translate(27px,-12px) rotate(15deg)}.room-object[data-open=true] .plant-move{transform:translate(8px,-5px)}.plant-flowers{opacity:0}.plant-watered .plant-flowers{opacity:1}.dust-cleaned .dust-patch{opacity:0}.dust-cleaned{pointer-events:none}.sidebar{display:flex;flex-direction:column;gap:18px}.side-card{border:1px solid var(--line);border-radius:20px;background:#fffdf7;padding:21px 18px;box-shadow:var(--shadow)}.side-card h2{font-size:14px;font-weight:600;margin:0 0 20px}.side-card h2>span{float:right;font-size:11px;color:#a3aa8b}.collection{display:grid;gap:10px}.collect-toy{display:flex;align-items:center;gap:11px;text-align:left;padding:11px 8px;background:#f6f3e9;border:1px solid transparent;border-radius:13px;width:100%}.collect-toy.found{background:#f1f4e9;border-color:#dfe6d0}.collect-toy.popped{background:#fbf2e8;border-color:#eee1cc}.collect-icon{width:34px;height:34px;display:grid;place-items:center;background:#fffcf7;border-radius:11px;font-size:21px}.collect-toy b{display:block;font-size:11px;font-weight:550}.collect-toy small{display:block;font-size:9px;color:#afa18a;margin-top:4px}.collect-toy>i{margin-left:auto;font-style:normal;color:#94a078;font-size:11px}.side-note{font-size:9px;line-height:1.8;color:#b0a58f;margin:15px 0 0}.optional-label{font-size:12px;font-weight:550;margin-bottom:14px}.optional-label>span{float:right;font-size:9px;background:#f3f0e4;border-radius:5px;padding:3px 6px;color:#ac9e83}.task{display:flex;align-items:center;gap:9px;background:none;width:100%;text-align:left;padding:12px 0}.task+.task{border-top:1px solid #eee9dd}.task-icon{height:31px;width:31px;border-radius:50%;display:grid;place-items:center;background:#f4efe3;color:#a7ad8a;font-size:22px;flex-shrink:0}.task b{font-size:10px;display:block;font-weight:500}.task small{font-size:8px;color:#b2a48e;display:block;margin-top:4px}.task i{font-style:normal;margin-left:auto;color:#9aa77e}.task:hover b{text-decoration:underline;text-underline-offset:4px}.tiny-letter{display:flex;gap:15px;align-items:center;justify-content:center;color:#b1a58b;margin-top:7px}.tiny-letter>span{font-size:29px;color:#cec5aa}.tiny-letter p{font-size:10px;line-height:1.8}.welcome-screen,.result-screen{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:#f8f5edaa;backdrop-filter:blur(5px);border-radius:25px}.welcome-card,.result-card{max-width:600px;text-align:center;background:#fffdf6ee;padding:36px 45px 30px;border:1px solid #eee4d3;border-radius:30px;box-shadow:0 22px 80px #78634813}.welcome-cloud{font-size:66px;display:block;color:#d8dfc6;line-height:1;margin:16px 0}.welcome-card h2{font-family:Georgia,"Songti SC",serif;font-size:38px;letter-spacing:4px;font-weight:500;line-height:1.5;margin:0 0 17px}.welcome-card p:not(.eyebrow),.result-card>p:not(.eyebrow){font-size:12px;line-height:2.1;color:#a39780}.welcome-steps{display:flex;gap:13px;align-items:center;justify-content:center;font-size:10px;color:#a3aa8a;margin:24px 0}.welcome-steps i{font-style:normal;color:#d4ccb8}.primary{background:#93a37b;color:#fffef8;border:1px solid #87976e;border-radius:12px;padding:14px 25px;font-size:12px;box-shadow:0 7px 15px #81916b1a;font-weight:500}.primary:hover{background:#81936b}.welcome-card>.primary{display:block;min-width:240px;margin:auto}.welcome-card>.primary span{float:right}.welcome-card>small{display:block;font-size:9px;color:#b7aa91;margin-top:18px}.result-mark{font-size:65px;color:#b9c698;display:block;margin:12px}.result-card h2{font-size:26px;font-weight:500}.result-toys{font-size:32px;padding:20px}.result-card .primary{margin-top:12px}footer{text-align:center;font-size:9px;color:#bbae98;padding:24px 5px 3px;letter-spacing:.2px}dialog{color:var(--ink);background:var(--paper);border:1px solid #e9dfcd;border-radius:25px;box-shadow:0 35px 90px #473a2c29;max-height:94dvh;padding:0}dialog::backdrop{background:#514b3e65;backdrop-filter:blur(7px)}#squish-dialog{width:min(850px,94vw);overflow:auto}.squish-top{padding:23px 25px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.squish-top h2{font-size:23px;font-weight:500;margin:0 0 7px}.squish-top p:not(.eyebrow){font-size:12px;color:#ab9e89;margin:0}.squish-surface{height:min(49vh,420px);min-height:250px;position:relative;margin-top:10px;background:radial-gradient(ellipse,#fffdf7,#fcf6ea)}#squish-canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#squish-canvas:active{cursor:grabbing}.secondary{background:#f3ecdf;border:1px solid #e8ddca;border-radius:10px;padding:9px 15px;font-size:10px;color:#96886e}#reset-dialog{width:min(420px,92vw);padding:27px}#reset-dialog h2{font-size:18px;font-weight:500}#reset-dialog p{font-size:12px;line-height:1.8;color:#a2967e}.dialog-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:25px}.dialog-actions .primary{padding:10px 18px}#toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,15px);opacity:0;pointer-events:none;max-width:90vw;z-index:20;transition:.2s}#toast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes soft-pulse{0%,100%{filter:drop-shadow(0 0 5px #fff8dc)}50%{filter:drop-shadow(0 0 13px #fff4bb)}}
+@media(min-width:1600px){.shell{padding-top:32px}}@media(max-width:1100px){.shell{padding:20px 23px}.play-layout{grid-template-columns:minmax(0,1fr) 225px;gap:15px}.side-card{padding:17px 14px}.intro-line h1{font-size:23px}.room-topline{padding:0 15px;gap:8px}.room-label{display:none}.room-topline>span:first-child{display:none}}@media(max-width:780px){.shell{padding:15px}.top{margin-bottom:25px}.brand strong{font-size:17px}.brand small{font-size:7px}.brand-icon{width:34px;height:34px;font-size:25px}.top-controls{gap:5px}.local-badge{display:none}.quiet-btn{padding:8px 9px;font-size:10px}.intro-line h1{font-size:20px;line-height:1.6}.intro-line p:not(.eyebrow){font-size:10px}.play-layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:12px}.side-card{padding:17px 13px}.tiny-letter{display:none}.room-topline{height:44px}.room-bottom{font-size:9px;padding:12px}.welcome-card,.result-card{padding:28px 22px;margin:10px;max-width:94%}.welcome-card h2{font-size:30px}.welcome-card p:not(.eyebrow){font-size:11px}.welcome-card>.primary{min-width:210px}.welcome-steps{gap:7px;font-size:9px}.collect-toy{padding:8px 6px;gap:7px}.collect-icon{width:28px;height:28px;font-size:17px}.collect-toy b{font-size:10px}.collect-toy small{font-size:8px}.task b{font-size:9px}.task small{font-size:7px}.task-icon{width:25px;height:25px;font-size:18px}.optional-label{font-size:11px}.squish-top{padding:19px 18px 0}.squish-top h2{font-size:19px}.squish-surface{min-height:270px}footer{font-size:8px;line-height:1.8}.result-card h2{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+@media(max-width:780px){.welcome-screen{align-items:start;padding-top:20px}}
+@media(max-width:540px){.sidebar{grid-template-columns:1fr}.collection{grid-template-columns:repeat(3,minmax(0,1fr))}.collect-toy{flex-direction:column;text-align:center;gap:7px;min-width:0}.collect-toy>i{margin:0}.collect-toy b{font-size:11px}.collect-toy small{font-size:9px;line-height:1.6}.task b{font-size:12px}.task small{font-size:10px}.optional-label{font-size:13px}.side-note{font-size:10px}.welcome-card h2{font-size:28px}.intro-line h1{font-size:20px}}
+
+/* Original rounded miniature, independent of the squishy-design workbench. */
+#room{min-height:0;max-height:none;background:#faf6ef}.room-view{height:clamp(430px,52vw,700px);position:relative;background:#f8f4ed}#room-canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}.view-label{position:absolute;top:22px;left:24px;font-size:9px;letter-spacing:2px;color:#b0a195;pointer-events:none}.view-tools{position:absolute;bottom:20px;left:24px;right:24px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:10px;color:#9c8c82;pointer-events:none}.view-tools button{pointer-events:auto;border:1px solid #e7d8c8;border-radius:99px;background:#fffdf6dc;padding:9px 12px;font-size:10px;color:#977b70}.room-access{padding:12px 20px;border-top:1px solid #ede5d8;color:#9c887b;font-size:11px}.room-access summary{cursor:pointer}.object-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.object-buttons button{background:#fff9ee;border:1px solid #e7d9cc;border-radius:10px;padding:9px 12px;font-size:11px}.object-buttons button[aria-pressed=true]{background:#e6efdf}.toy-finds{display:flex;gap:9px;padding:0 20px}.toy-finds .hidden-toy{display:none}.toy-finds .visible{display:block}#room-error{position:absolute;inset:35% 10% auto;padding:25px;background:#fffaf0;border:1px solid #e7d9cc;border-radius:20px;line-height:1.9;font-size:13px}.room-card{background:#fffaf2}.brand-icon{background:#f2d6dd;color:#ac7d91}.primary{background:#b18d9a;border-color:#a98091}.primary:hover{background:#a47b8d}.welcome-cloud{color:#e9bfd0}@media(max-width:700px){.room-view{height:360px}.view-label{top:16px;left:16px}.view-tools{left:16px;right:16px;font-size:9px}}
+
+/* Weather controls remain outside the canvas so every mood is keyboard accessible. */
+.atmosphere-bar{padding:15px 22px 14px;display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fffaf4;border-bottom:1px solid #eee5dc}.atmosphere-heading>span{display:block;font-size:11px;color:#9a7f86;letter-spacing:1px}.atmosphere-heading small{display:block;font-size:9px;margin-top:5px;color:#ae9b94}.atmosphere-options{display:flex;gap:5px;flex-wrap:wrap}.atmosphere-options button{padding:8px 10px;background:transparent;border:1px solid transparent;border-radius:10px;font-size:11px;color:#9c8a85;white-space:nowrap;transition:background .2s,border-color .2s}.atmosphere-options button>span{font-size:15px;vertical-align:-1px;margin-right:2px}.atmosphere-options button:hover{background:#f4ebe7}.atmosphere-options button[aria-pressed=true]{background:#f4e1e8;border-color:#e6c9d5;color:#886577}.atmosphere-options button:focus-visible{outline:2px solid #ac8294;outline-offset:2px}@media(max-width:1100px){.atmosphere-bar{align-items:flex-start;flex-direction:column;padding:13px 16px;gap:10px}.atmosphere-heading{display:flex;gap:12px;align-items:center}.atmosphere-heading small{margin:0}.atmosphere-options{gap:3px}.atmosphere-options button{padding:7px 9px}}@media(max-width:540px){.atmosphere-options{width:100%;justify-content:space-between}.atmosphere-options button{font-size:10px;padding:7px 6px}.atmosphere-options button>span{font-size:13px;margin-right:0}}
+
+/* Sunlit loft: a restrained palette shared by the room and its interface. */
+:root{--bg:#f7f6ed;--paper:#fffdf5;--ink:#56624c;--muted:#98a18a;--line:#e4e8d8;--green:#94aa7b;--pink:#d9dfc5;--shadow:0 18px 50px #5c704908}body{background:radial-gradient(ellipse at 38% 0,#fffff6,#f7f6ed 68%)}.brand-icon{background:#e4ecd6;color:#8b9e70}.brand strong{color:#627050}.primary{background:#9caf81;border-color:#8fa474;color:#fffef5;box-shadow:0 7px 15px #83996b18}.primary:hover{background:#899f6e}.welcome-cloud{color:#dae5c4}.room-label{color:#899875}.room-card{background:#fffdf5}.view-label,.view-tools{color:#94a085}.view-tools button{border-color:#dce3cf;background:#fffdf5e8;color:#8a9878}.atmosphere-bar{background:#fffdf5;border-color:#e7ebdc}.atmosphere-heading>span{color:#81936c}.atmosphere-heading small{color:#a2aa91}.atmosphere-options button{color:#94a085}.atmosphere-options button:hover{background:#f0f3e7}.atmosphere-options button[aria-pressed=true]{background:#e6eed7;border-color:#d1dfbc;color:#74865b}.atmosphere-options button:focus-visible{outline-color:#a0b486}.object-buttons button{background:#fffdf2;border-color:#e1e6d3}.object-buttons button[aria-pressed=true]{background:#e6eed7}.room-access,.room-bottom{border-color:#e5e9d9}.quiet-btn:hover{background:#eef1e3}.room-object:focus-visible{outline-color:#93a77b}
+.zone-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-bottom:12px;border-bottom:1px solid #e5e9d9}.zone-buttons button{background:#edf3e4;border:1px solid #d5e2c7;border-radius:99px;padding:8px 11px;color:#71825e;font-size:11px}.zone-buttons button:hover{background:#dfead4}
+
+.view-tools #view-instruction{max-width:70%;line-height:1.7}.view-tools button.is-close{background:#e6eed7;border-color:#b6c79b;color:#6d8058;box-shadow:0 3px 12px #71865a12}
+
+@property --room-play-height{syntax:"<length>";inherits:true;initial-value:440px}
+#room-player{--room-play-height:clamp(440px,57vh,540px);width:100%;min-height:440px;position:relative}
+#room-player>div{min-height:440px}
+#room-player>div::part(stage){border-top-left-radius:0;border-top-right-radius:0;box-shadow:none}
+@media(max-width:540px){#room-player{--room-play-height:420px}#room-player,#room-player>div{min-height:420px}}
+.gardenia-reveal{margin:5px 0 10px;cursor:pointer}
+#gardenia-dialog{width:min(780px,94vw)}
+#gardenia-player{height:clamp(310px,57vh,560px);overflow:hidden;border-radius:16px;background:#f1dfcd}
+#gardenia-player iframe{display:block;width:100%;height:100%;border:0}
+
+/* Arrival screen: one centered title, then one centered line and reply. */
+#welcome{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;padding:24px;display:grid;place-items:center;overflow:auto;background:#f6f7f0ed;backdrop-filter:blur(10px);color:var(--ink)}
+#welcome:not([open]){display:none}
+#welcome::backdrop{background:#42523e22}
+body:has(#welcome[open]){overflow:hidden}
+#welcome .story-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(560px,100%);min-height:300px;margin:auto;padding:60px 40px 45px;gap:22px;text-align:center;border:1px solid #e1e6d880;border-radius:28px;background:#fffdf3eb;box-shadow:0 20px 75px #42533710;outline:none;transition:background .25s,border-color .25s,box-shadow .25s}
+#welcome[data-phase^=welcome] .story-card{background:transparent;border-color:transparent;box-shadow:none}
+#welcome .story-sound{position:absolute;top:16px;right:16px;width:32px;height:32px;padding:0;display:grid;place-items:center;font-size:16px;border:0;border-radius:50%;background:transparent;color:#8b9b77}
+#welcome .story-sound:hover{background:#e9f0dd80}
+#welcome #welcome-title{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:24px;font-family:'Songti SC',serif;font-size:42px;font-weight:400;letter-spacing:7px;color:#58684b;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .9s ease,visibility .9s}
+#welcome[data-phase=welcome] #welcome-title{opacity:1;visibility:visible}
+#welcome[data-phase=welcome-fade] #welcome-title{opacity:0;visibility:visible}
+#welcome .story-copy{width:100%;min-height:100px;display:grid;place-items:center;text-align:center}
+#welcome .story-copy p{margin:0;font-family:'Songti SC',serif;font-size:23px;line-height:1.95;font-weight:400;letter-spacing:1px;text-align:center;color:#5f6c52;overflow-wrap:anywhere}
+.story-cursor{display:inline-block;width:2px;height:1em;background:#9fb17f;vertical-align:-.14em;margin-left:5px;animation:story-cursor 1.15s step-end infinite}
+#welcome[data-typing=false] .story-cursor{visibility:hidden}
+#welcome .story-reply{width:auto;max-width:100%;min-width:180px;margin:0;padding:13px 28px;align-self:center;border-radius:99px;font-size:14px;letter-spacing:.5px;font-weight:400;transition:opacity .2s,background .2s}
+#welcome .story-reply:disabled{opacity:0;visibility:hidden;pointer-events:none}
+#welcome #story-complete{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-size:10px;color:#a1ac94}
+#welcome .story-card>small{position:absolute;bottom:18px;left:0;right:0;min-height:0;margin:0;text-align:center;font-size:11px;color:#9aa88b;pointer-events:none}
+#welcome[data-phase^=welcome] .story-copy,#welcome[data-phase^=welcome] .story-reply,#welcome[data-phase^=welcome] #story-complete{visibility:hidden}
+#welcome:not([data-phase^=welcome]) #story-audio-hint{display:none}
+.story-sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+@keyframes story-cursor{0%,49%{opacity:1}50%,100%{opacity:0}}
+@media(max-width:540px){#welcome{padding:18px}#welcome .story-card{min-height:300px;gap:20px;padding:56px 26px 42px;border-radius:24px}#welcome #welcome-title{font-size:35px;letter-spacing:5px}#welcome .story-copy p{font-size:21px;line-height:1.9}#welcome .story-reply{min-width:165px;font-size:13px}#welcome .story-copy{min-height:110px}}
+@media(max-height:480px){#welcome .story-card{min-height:260px;padding-top:40px;padding-bottom:35px}#welcome .story-copy{min-height:75px}}
+@media(prefers-reduced-motion:reduce){#welcome #welcome-title,#welcome .story-card{transition:none}.story-cursor{animation:none}}
+
+/* Full-window room with quiet floating controls; the 3D room is unchanged. */
+body.immersive-house{width:100%;height:100dvh;overflow:hidden;background:#f8f5f0}
+.immersive-stage{position:static;min-height:0}
+.immersive-house .play-layout{position:fixed;inset:0;display:block;margin:0;padding:0;overflow:hidden}
+.immersive-house .room-card{position:absolute;inset:0;border:0;border-radius:0;box-shadow:none;background:transparent;overflow:visible}
+.immersive-house #room{position:absolute;inset:0;min-height:0;max-height:none;background:transparent}
+.immersive-house .room-view{position:absolute;inset:0;width:100%;height:100%;background:transparent}
+.immersive-house #room-canvas{width:100%;height:100%;border-radius:0}
+.room-hud-controls{position:absolute;z-index:4;top:21px;left:24px;display:flex;align-items:center;gap:8px}
+.room-hud-controls .icon-btn,.room-hud-controls .quiet-btn{background:#fffdf36b;backdrop-filter:blur(7px);border:1px solid #cdd5bd66;color:#7e8e6b;box-shadow:none}
+.room-hud-controls .icon-btn{width:34px;height:34px;font-size:17px}
+.room-hud-controls .quiet-btn{padding:9px 12px;border-radius:99px;font-size:11px}
+.immersive-house .atmosphere-bar{position:absolute;z-index:3;top:67px;left:24px;right:auto;max-width:calc(100% - 300px);display:block;padding:5px;border:1px solid #d9e0cb70;border-radius:14px;background:#fffdf344;backdrop-filter:blur(7px)}
+.immersive-house .atmosphere-heading{display:none}
+.immersive-house .atmosphere-options{display:flex;justify-content:flex-start;gap:2px}
+.immersive-house .atmosphere-options button{font-size:10px;padding:7px 9px;color:#839373}
+.immersive-house .atmosphere-options button[aria-pressed=true]{background:#e4edd6a6;border-color:#ccd9b455}
+.immersive-house .sidebar{position:absolute;z-index:3;top:22px;right:22px;width:204px;display:block;pointer-events:none}
+.immersive-house .collection-panel{padding:16px 13px 13px;border:1px solid #dce3d258;border-radius:20px;background:#fffdf338;box-shadow:0 5px 30px #52624406;backdrop-filter:blur(5px);pointer-events:auto}
+.immersive-house .collection-panel h2{margin:0 0 13px;font-size:12px;font-weight:500;color:#7b8b6a;letter-spacing:.5px}
+.immersive-house .collection-panel h2>span{font-size:10px;color:#97a386}
+.immersive-house .collection{display:grid;grid-template-columns:1fr;gap:7px;max-height:calc(100dvh - 175px);overflow-y:auto;scrollbar-width:thin}
+.immersive-house .collect-toy{flex-direction:row;text-align:left;padding:9px 8px;gap:9px;background:#fffdf325;border-color:#dfe5d82b;border-radius:12px;color:#839176}
+.immersive-house .collect-toy:disabled{opacity:.68}
+.immersive-house .collect-toy.found{background:#eef3e466;border-color:#d6e0c35c}
+.immersive-house .collect-toy.popped{background:#f5f1df55;border-color:#e4dfc54a}
+.immersive-house .collect-toy .collect-icon{flex:none;width:30px;height:30px;border-radius:10px;background:#fffff52b;font-size:19px;color:#9ba78c}
+.immersive-house .collect-toy b{font-size:10px;font-weight:400;color:#8b967e}
+.immersive-house .collect-toy small{font-size:8px;color:#a1aa94}
+.immersive-house .collect-toy:not(.found) small{display:none}
+.immersive-house .collect-toy>i{margin-left:auto;color:#9ba78a}
+.immersive-house .view-tools{z-index:3;left:24px;right:252px;bottom:60px;font-size:10px;color:#88977b;line-height:1.7}
+.immersive-house .view-tools #view-instruction{max-width:75%}
+.immersive-house .view-tools button{background:#fffdf363;border-color:#d9e1cc77;backdrop-filter:blur(5px);font-size:10px;padding:8px 12px;white-space:nowrap}
+.immersive-house .room-bottom{position:absolute;z-index:3;left:24px;right:252px;bottom:17px;min-height:31px;max-width:780px;margin:0;padding:6px 10px;border:0;border-radius:11px;background:#fffdf34a;backdrop-filter:blur(5px);font-size:10px;color:#8c987e;line-height:1.65}
+.immersive-house .room-bottom .keycap{flex:none;background:#fffdf31f;border-color:#dce2d16b;color:#a0aa92}
+.immersive-house .room-bottom .text-btn{flex:none;font-size:10px;color:#91a17f}
+.immersive-house .room-access{position:absolute;z-index:5;right:22px;bottom:18px;width:204px;max-height:65dvh;overflow:auto;box-sizing:border-box;padding:10px 12px;border:1px solid #dce3d25e;border-radius:13px;background:#fffdf344;backdrop-filter:blur(7px);font-size:10px;color:#8d9a7e;box-shadow:none}
+.immersive-house .room-access[open]{width:min(390px,calc(100vw - 44px));background:#fffdf3ed;border-color:#dce3d2b8}
+.immersive-house .room-access .object-buttons{gap:6px}
+.immersive-house .room-access .object-buttons button{font-size:10px;padding:8px 10px;background:#fffdf3a6}
+.immersive-house .toy-finds{position:absolute;z-index:4;left:50%;bottom:114px;max-width:calc(100% - 48px);padding:0;transform:translateX(-50%);flex-wrap:wrap;justify-content:center}
+
+.immersive-house .result-screen{position:fixed;inset:0;border-radius:0;overflow:auto;padding:24px}
+@media(max-width:700px){.room-hud-controls{top:14px;left:14px}.room-hud-controls .quiet-btn{font-size:10px}.immersive-house .atmosphere-bar{top:59px;left:14px;max-width:calc(100% - 112px);padding:3px}.immersive-house .atmosphere-options{width:auto;justify-content:flex-start;gap:0}.immersive-house .atmosphere-options button{font-size:9px;padding:6px 7px}.immersive-house .atmosphere-options button>span{font-size:12px}.immersive-house .sidebar{top:14px;right:12px;width:74px}.immersive-house .collection-panel{padding:11px 7px;border-radius:16px}.immersive-house .collection-panel h2{font-size:9px;text-align:center;margin-bottom:9px;letter-spacing:0}.immersive-house .collection-panel h2>span{display:block;float:none;font-size:9px;margin-top:4px}.immersive-house .collection{gap:4px}.immersive-house .collect-toy{position:relative;justify-content:center;gap:0;padding:7px 3px;min-height:40px}.immersive-house .collect-toy>span:nth-child(2){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.immersive-house .collect-toy>i{display:none}.immersive-house .collect-toy .collect-icon{width:29px;height:29px;font-size:18px}.immersive-house .view-tools{left:14px;right:14px;bottom:96px;font-size:9px;align-items:flex-end}.immersive-house .view-tools #view-instruction{max-width:72%}.immersive-house .view-tools button{font-size:9px;padding:7px 9px}.immersive-house .room-bottom{left:14px;right:14px;bottom:55px;font-size:9px;padding:5px 8px;min-height:29px}.immersive-house .room-bottom .text-btn{font-size:9px}.immersive-house .room-access{right:14px;bottom:13px;width:auto;min-width:180px;max-width:calc(100vw - 28px);padding:8px 10px;font-size:9px}.immersive-house .room-access[open]{width:calc(100vw - 28px)}.immersive-house .toy-finds{bottom:149px}}
+.squish-top{position:relative;padding-right:64px}
+.squish-top .eyebrow{font-size:11px}
+.squish-close{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:transparent;color:var(--ink);font:24px/1 system-ui,sans-serif}
+.squish-close:hover,.squish-close:focus-visible{color:#344532}
+.squish-close:focus-visible{outline:none;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px}
+
+.immersive-house #squish-dialog .squish-surface{height:auto;aspect-ratio:auto;min-height:440px}
+@media(max-width:540px){.immersive-house #squish-dialog .squish-surface{min-height:420px}}
+
+#room-player iframe{display:block;width:100%;height:var(--room-play-height);border:0}
+/* Gardenia is picked on the actual plant or through the keyboard menu. */
+.hidden-toy[data-toy="gardenia"]{display:none!important}
+
+/* A cleaned floor remains a repeatable care target, including its keyboard button. */
+.immersive-house .room-access .dust-cleaned{pointer-events:auto}
+
+.immersive-house .collect-toy.found{cursor:pointer}
+.immersive-house .collect-toy.found:hover,.immersive-house .collect-toy.found:focus-visible{background:#eef3e4dc}
+.immersive-house .collect-toy.found b,.immersive-house .collect-toy.found small{color:#4e653e}
+@media(max-width:700px){.immersive-house .collect-toy.found{flex-direction:column}.immersive-house .collect-toy.found>span:nth-child(2){position:static;width:auto;height:auto;clip-path:none;white-space:normal;text-align:center}.immersive-house .collect-toy.found b{font-size:9px}.immersive-house .collect-toy.found small{font-size:8px;line-height:1.3;margin-top:1px}}
+
+/* House controls stay attached to the viewport as the camera moves. */
+.immersive-house{--hud-ink:#263b30;
+ --collect-ink:#324938;
+ --hud-fill:rgba(252,249,234,.89);
+ --hud-border:1px solid #a9b8a48c;
+ --hud-shadow:0 1px 5px #233c2c18;
+ --hud-paper:#fff9eb;--hud-edge:clamp(12px,2vw,24px)}
+.hud-symbols{position:absolute;pointer-events:none}
+#room-toolbar{top:var(--hud-edge);left:var(--hud-edge)}
+#room-toolbar .icon-btn,#help-close{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;padding:0;border:var(--hud-border);border-radius:50%;background:var(--hud-fill);color:var(--hud-ink);font:500 17px/1 system-ui,sans-serif;box-shadow:var(--hud-shadow)}
+#room-toolbar button:hover,#room-toolbar button[aria-expanded=true],#room-toolbar .sky-menu button[aria-pressed=true]{background:#dce7cc}
+.music-note{position:relative;display:inline-grid;place-items:center;line-height:1}
+[aria-pressed="false"] > .music-note::after{content:"";position:absolute;left:50%;top:50%;width:1.15em;height:1.6px;border-radius:2px;background:currentColor;transform:translate(-50%,-50%) rotate(48deg);pointer-events:none}
+.sky-icon{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75}
+.sky-menu{position:absolute;left:calc(100% + 6px);top:0;display:grid;grid-template-columns:repeat(5,34px);gap:4px;padding:0;visibility:visible;opacity:1;transform:none;transition:opacity .18s ease,transform .23s ease,visibility 0s}
+.sky-menu[inert]{visibility:hidden;opacity:0;transform:translateX(-9px);pointer-events:none;transition:opacity .14s ease,transform .18s ease,visibility 0s .18s}
+.immersive-house .sidebar{top:var(--hud-edge);right:var(--hud-edge);width:max-content;max-width:min(210px,35vw)}
+.immersive-house .collection-panel{padding:6px;border:var(--hud-border);border-radius:18px;background:rgba(255,253,243,.14);backdrop-filter:blur(5px);box-shadow:var(--hud-shadow)}
+.immersive-house .collection-panel h2{margin:0;text-align:left}
+#collection-toggle,#room-home,#help{background:var(--hud-fill);border:var(--hud-border);box-shadow:var(--hud-shadow);border-radius:18px;backdrop-filter:blur(7px)}
+#collection-toggle{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;width:100%;padding:5px 10px;white-space:nowrap}
+#found-count{font-variant-numeric:tabular-nums}
+.fold-chevron{width:6px;height:6px;margin:1px 2px 0 3px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(225deg);transition:transform .2s}
+[aria-expanded=false]>.fold-chevron{transform:rotate(45deg) translateY(-2px)}
+.immersive-house .collection{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:4px;margin-top:6px;width:164px;max-width:100%;max-height:calc(100dvh - 150px);overflow:auto}
+.immersive-house .collect-toy:not(.found){display:flex;align-items:center;justify-content:flex-start;width:100%;height:36px;min-height:0;margin:0;padding:4px 8px;border:1px solid #dce3d244;border-radius:11px;background:#fffdf32b;opacity:1}
+.immersive-house .collect-toy:not(.found)>span:nth-child(2),.immersive-house .collect-toy:not(.found)>i{display:none}
+.immersive-house .collect-toy:not(.found) .collect-icon{width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;color:#374b3c;background:#fffaeedd;font-size:14px;font-weight:600}
+.immersive-house .collect-toy.found{display:flex;flex:1 0 100%;min-width:0;min-height:36px;flex-direction:row;justify-content:flex-start;padding:5px 7px;gap:6px;background:#f9f7e9ed}
+.immersive-house .collect-toy.found>span:nth-child(2){position:static;clip-path:none;width:auto;height:auto;white-space:normal;text-align:left}
+.immersive-house .collect-toy.found b,.immersive-house .collect-toy.found small,.immersive-house .collect-toy.found>i{color:var(--collect-ink)}
+.immersive-house .collect-toy.found b,#collection-toggle,#room-home,#help{
+ font:600 13px/normal "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+ color:var(--collect-ink);letter-spacing:normal
+}
+.immersive-house .collect-toy.found small{display:block;font-size:12px;line-height:1.3}
+#help{position:fixed;z-index:4;right:var(--hud-edge);bottom:var(--hud-edge);padding:9px 14px}
+.immersive-house .view-tools{left:var(--hud-edge);right:auto;bottom:var(--hud-edge)}
+.immersive-house .view-tools button{padding:8px 12px}
+#help-tool-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.room-feedback{position:absolute;z-index:3;left:50%;bottom:calc(var(--hud-edge) + 47px);transform:translateX(-50%);max-width:85vw;text-align:center;pointer-events:none}
+/* Use the discovery chip for room feedback. Only an actionable find pulses. */
+.room-prompt{font-family:inherit;font-size:12px;font-weight:400;line-height:1.4;letter-spacing:normal;text-align:center;color:#586d46;background:#edf3dcf7;border:1px solid #d7e3c3a6;border-radius:12px;padding:10px 14px;backdrop-filter:blur(7px);overflow-wrap:anywhere}
+#room-hint{display:block;width:max-content;max-width:80vw}
+.immersive-house:has(#room-hint:not([hidden])) #toast{opacity:0}
+.immersive-house .room-access{bottom:calc(var(--hud-edge) + 46px);right:var(--hud-edge);min-width:0;max-height:52dvh;background:#fcf7e9f5;color:var(--hud-ink);font-size:13px}
+.immersive-house .room-access{border:var(--hud-border);box-shadow:var(--hud-shadow);background:var(--hud-fill)}
+.immersive-house .room-access[open]{background:#fcf7e9f5;border:var(--hud-border)}
+.immersive-house .collection .collect-toy{border:var(--hud-border);box-shadow:var(--hud-shadow)}
+.immersive-house .collection .collect-toy.found{background:var(--hud-fill)}
+.immersive-house .collection .collect-toy.found:is(:hover,:focus-visible),#collection-toggle:hover,#room-home:hover,#help:hover{background:#dce7cc}
+.immersive-house .room-access .object-buttons button,.immersive-house .room-access .zone-buttons button{font-size:12px;color:#304837}
+.immersive-house:has(.room-access[open]:not([hidden])) .room-feedback{left:var(--hud-edge);transform:none;bottom:calc(var(--hud-edge) + 50px);max-width:calc(100vw - 450px)}
+#help-dialog{width:min(394px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow-y:auto;padding:24px;background:#faf4e5;color:var(--hud-ink);border:1px solid #d7d7bc;border-radius:22px;box-shadow:0 16px 64px #17271f40}
+#help-dialog::backdrop{background:#25352b55}
+.help-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.help-heading h2{margin:0;font:600 23px/1.4 'Songti SC',serif}
+#help-dialog section{margin:17px 0}
+#help-dialog h3{margin:0 0 4px;font-size:15px}
+#help-dialog p{margin:0;color:#425544;font-size:14px;line-height:1.65}
+.keyboard-choice{display:flex;align-items:center;gap:7px;padding-top:14px;border-top:1px solid #d5d8c6;font-size:14px;cursor:pointer}
+.keyboard-choice input{width:16px;height:16px;accent-color:#577456}
+#help-dialog .keyboard-note{margin:3px 0 0 27px;font-size:12px}
+@media(max-width:590px){.immersive-house .collection{width:100px}.sky-menu{grid-template-columns:repeat(3,34px)}}
+@media(max-width:414px){.sky-menu{grid-template-columns:repeat(2,34px)}}
+@media(max-width:350px){.sky-menu{grid-template-columns:34px}.immersive-house .collection{width:84px}}
+@media(max-width:700px){.immersive-house .collect-toy.found .collect-icon{width:22px;height:22px}.immersive-house .room-access[open]{width:calc(100vw - 2 * var(--hud-edge))}.immersive-house:has(.room-access[open]:not([hidden])) .room-feedback{left:50%;transform:translateX(-50%);bottom:calc(var(--hud-edge) + 51px + 52dvh);max-width:85vw}}
+@media(prefers-reduced-motion:reduce){.sky-menu,.sky-menu[inert],.fold-chevron{transition:none}}
+
+#room-player iframe{vertical-align:top}
+
+/* The room remains interactive around the modeless collection card. */
+#collection-lineup{position:fixed;z-index:7;left:50%;top:50%;transform:translate(-50%,-50%);box-sizing:border-box;max-width:calc(100vw - 36px);user-select:none;text-align:center;color:#40543e;border:1px solid #c5cdb7;border-radius:24px;padding:30px 18px 15px;background:#faf8ebf5;box-shadow:0 5px 25px #35483429}
+body:has(#squish-dialog[open]) #collection-lineup{visibility:hidden}
+#lineup-close{position:absolute;z-index:2;right:4px;top:3px;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;background:transparent;color:#50624b;border-radius:50%;font:22px/1 system-ui;cursor:pointer}
+#lineup-close:hover{background:#e7eadb}#lineup-close:focus-visible{outline:2px solid #586e51}
+.collect-icon svg{display:block;width:100%;height:100%;pointer-events:none}
+.lineup-icons{display:flex;justify-content:center;gap:3px}.lineup-icons svg{width:clamp(29px,7vw,48px);height:auto;filter:drop-shadow(0 2px 1px #58644530);transform-origin:50% 85%}
+#collection-lineup p{margin:7px 0 0;font:600 14px/1.45 "PingFang SC",system-ui,sans-serif;letter-spacing:.04em}
+#collection-lineup.celebrating{animation:lineup-enter .22s ease both}
+.celebrating .lineup-icons svg{animation:lineup-land .48s calc(var(--land) - .055s) both}
+#collection-lineup.celebrating p{animation:lineup-enter .38s 1.55s both}
+.lineup-confetti{position:absolute;inset:-32px -7px auto;pointer-events:none}
+.lineup-confetti i{position:absolute;top:0;width:5px;height:13px;border-radius:2px 4px 2px 3px;background:var(--ink);opacity:0;animation:ribbon-fall var(--fall) var(--wait) ease-in both}
+.lineup-confetti i:nth-child(3n){width:9px;height:5px;border-radius:2px}
+@keyframes ribbon-fall{0%{opacity:0;transform:translate(0,-8px) rotate(0)}12%{opacity:.9}55%{opacity:.8;transform:translate(calc(var(--dx)*-.4),52px) rotate(var(--spin)) rotateX(50deg)}100%{opacity:0;transform:translate(var(--dx),150px) rotate(calc(var(--spin)*1.65)) rotateX(130deg)}}
+@keyframes lineup-land{0%{opacity:0;transform:translateY(-11px)}12%{opacity:1;transform:scale(1.1,.85)}52%{transform:translateY(-5px) scale(.97,1.03)}100%{opacity:1;transform:none}}
+@keyframes lineup-enter{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#collection-lineup.celebrating,.celebrating .lineup-icons svg,#collection-lineup.celebrating p{animation:none}.lineup-confetti{display:none}}
+</style></head>
+<body class="immersive-house" data-interface="room-hand-camera-20261211-r1"><main class="immersive-stage"><h1 class="story-sr">寻软小屋</h1><div class="play-layout"><section class="room-card" aria-label="奶油绿光 Loft">
+<div id="room" role="group" aria-label="立体loft小屋"><svg width="0" height="0" aria-hidden="true" class="hud-symbols"><defs><symbol id="sky-day" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol><symbol id="sky-rain" viewBox="0 0 24 24"><path d="M6 14a4 4 0 0 1-1-7.8 5.4 5.4 0 0 1 10.2-.7A4.3 4.3 0 1 1 18 14H6Zm1 3-1 2m6-2-1 2m6-2-1 2"/></symbol><symbol id="sky-snow" viewBox="0 0 24 24"><path d="M12 2v20m-8.7-15 17.4 10m-17.4 0 17.4-10M9 4l3 3 3-3m-6 16 3-3 3 3M4 10l4-1-1-4m13 9-4 1 1 4M7 19l1-4-4-1m13-9-1 4 4 1"/></symbol><symbol id="sky-sunset" viewBox="0 0 24 24"><path d="M2 16h20M5 20h14M7 16a5 5 0 0 1 10 0M12 3v4M4 8l2.5 2.5M20 8l-2.5 2.5"/></symbol><symbol id="sky-night" viewBox="0 0 24 24"><path d="M20.7 14.2A9 9 0 0 1 9.8 3.4a8.8 8.8 0 1 0 10.9 10.8Z"/></symbol><symbol id="collect-art-pear" viewBox="0 0 48 48"><path fill="#b0bc69" d="M23 9C12 10 17 17 10 24 1 36 10 43 22 42 37 43 43 33 34 24 27 18 31 11 23 9Z"/><path d="m23 11 2-7" stroke="#846449" stroke-width="3"/></symbol><symbol id="collect-art-apple" viewBox="0 0 48 48"><path fill="#c96f57" d="M23 15C9 5 0 21 8 34c5 9 10 9 15 7 7 4 15-3 18-14 3-10-6-19-18-12Z"/><path d="M23 15c-1-5 1-8 3-11" fill="none" stroke="#836650" stroke-width="3"/><path d="M25 10q5-9 12-5-2 7-12 5Z" fill="#798e5a"/></symbol><symbol id="collect-art-gardenia" viewBox="0 0 48 48"><g fill="#fff9df" stroke="#9aa58c" stroke-width=".8"><ellipse cx="24" cy="15" rx="8" ry="12" transform="rotate(0 24 25)"/><ellipse cx="24" cy="15" rx="8" ry="12" transform="rotate(60 24 25)"/><ellipse cx="24" cy="15" rx="8" ry="12" transform="rotate(120 24 25)"/><ellipse cx="24" cy="15" rx="8" ry="12" transform="rotate(180 24 25)"/><ellipse cx="24" cy="15" rx="8" ry="12" transform="rotate(240 24 25)"/><ellipse cx="24" cy="15" rx="8" ry="12" transform="rotate(300 24 25)"/></g><circle cx="24" cy="25" r="4" fill="#dfb568"/></symbol><symbol id="collect-art-pumpkin" viewBox="0 0 48 48"><ellipse cx="24" cy="29" rx="20" ry="13" fill="#c7854b"/><g fill="#e6a060"><ellipse cx="17" cy="28" rx="8" ry="13"/><ellipse cx="30" cy="28" rx="8" ry="13"/></g><ellipse cx="24" cy="28" rx="6" ry="14" fill="#f0ad6f"/><path d="m23 16 2-7" stroke="#79794f" stroke-width="4"/></symbol><symbol id="collect-art-burger" viewBox="0 0 48 48"><path d="M4 26q0-18 20-18t20 18Z" fill="#d3a26a"/><path d="m4 27 6-2 7 3 9-3 9 3 8-2" stroke="#879761" stroke-width="4" fill="none"/><rect x="4" y="29" width="39" height="6" rx="3" fill="#855b40"/><path d="M5 35h38q-1 7-11 7H16Q6 41 5 35Z" fill="#dba469"/><path d="m15 16 3-1m8 4 4-1m4-4 3 1" stroke="#f4deb2" stroke-width="2"/></symbol><symbol id="collect-art-koi" viewBox="0 0 48 48"><path d="m12 26-11-8 2 14-1 8 11-10" fill="#c87656"/><path d="M8 27Q21 7 37 17q17 12-2 18-15 6-27-8Z" fill="#faf2da" stroke="#a3ac91"/><path d="M15 20q7-6 13-5-2 8-7 10Z M25 34q0-8 6-9l5 9" fill="#cd7959"/><circle cx="37" cy="22" r="1.6" fill="#404b40"/></symbol></defs></svg><div class="room-hud-controls" id="room-toolbar" role="group" aria-label="房间控制">
+<button id="sound" class="icon-btn" type="button" aria-pressed="true" aria-label="关闭声音"><span class="music-note" aria-hidden="true">♫</span></button>
+<button id="reset" class="icon-btn" type="button" aria-label="重置房间" title="重置房间">↻</button>
+<button id="weather-toggle" class="icon-btn" type="button" aria-label="切换天气，当前晴天白天" aria-controls="weather-options" aria-expanded="false" disabled><svg class="sky-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#sky-day"></use></svg></button>
+<div id="weather-options" class="sky-menu" role="group" aria-label="选择天气" inert><button type="button" class="icon-btn" data-atmosphere="day" aria-label="晴天白天" title="晴天白天" aria-pressed="true" disabled><svg class="sky-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#sky-day"></use></svg></button><button type="button" class="icon-btn" data-atmosphere="rain" aria-label="雨天" title="雨天" aria-pressed="false" disabled><svg class="sky-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#sky-rain"></use></svg></button><button type="button" class="icon-btn" data-atmosphere="snow" aria-label="雪天" title="雪天" aria-pressed="false" disabled><svg class="sky-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#sky-snow"></use></svg></button><button type="button" class="icon-btn" data-atmosphere="sunset" aria-label="傍晚夕阳" title="傍晚夕阳" aria-pressed="false" disabled><svg class="sky-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#sky-sunset"></use></svg></button><button type="button" class="icon-btn" data-atmosphere="night" aria-label="夜晚" title="夜晚" aria-pressed="false" disabled><svg class="sky-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#sky-night"></use></svg></button></div></div><div class="room-view"><canvas id="room-canvas" tabindex="0" aria-label="立体loft小屋：点击家具先靠近，再点一次操作；近看时点击地板可收好物件并返回全景。普通拖动旋转，Shift加拖动平移，滚轮缩放；双击地板可放大二楼、书房、客厅或楼梯窗边。"></canvas><div class="view-tools"><button id="room-home" hidden aria-label="收好物件并返回小屋全景">↺ 返回全景</button></div><p id="room-error" role="status" hidden></p></div><details class="room-access" id="keyboard-panel" hidden><summary>用按钮探索物件 / 键盘操作</summary><div class="zone-buttons" role="group" aria-label="选择小屋区域镜头"><button data-zone="upper">二楼卧室</button><button data-zone="study">楼下书房</button><button data-zone="living">客厅</button><button data-zone="stair">楼梯与落地窗</button></div><div class="object-buttons"><button class="room-object" data-object="cushion" aria-label="挪开沙发靠枕" aria-pressed="false">挪开沙发靠枕</button><button class="room-object" data-basket-side="left" aria-pressed="false">挪开吊篮左靠枕</button><button class="room-object" data-object="basket_pillow" aria-pressed="false">挪开吊篮右靠枕</button><button class="room-object" data-object="box" aria-label="拉开书房桌抽屉" aria-pressed="false">拉开书房桌抽屉</button><button class="room-object" data-object="book" aria-label="移动书柜的书" aria-pressed="false">移动书柜的书</button><button class="room-object" data-object="plant" aria-label="客厅绿植 / 浇花区域" aria-pressed="false">客厅绿植 / 浇花区域</button><button class="room-object" data-object="watering_can" aria-label="拿起花洒" aria-pressed="false">拿起花洒</button><button class="room-object" data-object="broom" aria-label="拿起扫把" aria-pressed="false">拿起扫把</button><button class="room-object" data-object="dust" aria-label="二楼卧室清扫区域" aria-pressed="false">二楼卧室清扫区域</button><button class="room-object" data-object="curtain" aria-label="展开落地窗帘" aria-pressed="false">展开落地窗帘</button><button class="room-object" data-object="lamp" aria-label="切换卧室灯光" aria-pressed="false">卧室灯光 · 已关闭</button><button class="room-object" data-object="floor_lamp" aria-label="切换落地灯" aria-pressed="false">落地灯 · 已关闭</button><button class="room-object" data-object="wardrobe" aria-label="打开靠墙衣柜" aria-pressed="false">打开靠墙衣柜</button><button class="room-object" data-object="clothes" aria-label="移开衣柜衣服" aria-pressed="false">移开衣柜衣服</button><button class="room-object" data-object="rug" aria-label="掀开客厅圆毯边缘" aria-pressed="false">掀开客厅圆毯边缘</button><button class="room-object" data-object="wardrobe_drawer" aria-label="拉开毛巾抽屉" aria-pressed="false">拉开毛巾抽屉</button><button class="room-object" data-detail="vanity-drawer" aria-label="拉开化妆桌抽屉" aria-pressed="false">拉开化妆桌抽屉</button><button class="room-object" data-gesture="bed-blanket" aria-label="点击床靠近，再点被角掀开" aria-pressed="false">掀开被角</button><button class="room-object" data-gesture="bed-pillow" aria-label="按压床上的枕头">按压床上的枕头</button><button class="room-object" data-inspect="coatRack">看看挂衣架</button><button class="room-object" data-inspect="plushRug">看看长绒地毯</button></div><button id="gardenia-reveal" class="gardenia-reveal room-prompt" type="button" hidden>摘下栀子花捏捏 ↗</button></details><div class="toy-finds"></div></div>
+<div class="room-feedback"><span id="room-hint" class="room-prompt" role="status" hidden></span></div>
+<div id="collection-lineup" role="group" aria-labelledby="lineup-message" hidden><div class="lineup-confetti" aria-hidden="true"></div><button type="button" id="lineup-close" aria-label="关闭结算卡" title="关闭结算卡">×</button><div class="lineup-icons" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 48 48" style="--land:0.04s"><use href="#collect-art-pear"></use></svg><svg aria-hidden="true" viewBox="0 0 48 48" style="--land:0.3s"><use href="#collect-art-apple"></use></svg><svg aria-hidden="true" viewBox="0 0 48 48" style="--land:0.58s"><use href="#collect-art-gardenia"></use></svg><svg aria-hidden="true" viewBox="0 0 48 48" style="--land:0.86s"><use href="#collect-art-pumpkin"></use></svg><svg aria-hidden="true" viewBox="0 0 48 48" style="--land:1.17s"><use href="#collect-art-burger"></use></svg><svg aria-hidden="true" viewBox="0 0 48 48" style="--land:1.54s"><use href="#collect-art-koi"></use></svg></div><p id="lineup-message">恭喜你，全部捏捏都找到啦！</p></div><span id="lineup-announcement" class="story-sr" role="status"></span>
+<button id="help" class="hud-pill" type="button" aria-haspopup="dialog" aria-controls="help-dialog">怎么找？</button></section>
+<aside class="sidebar"><section class="side-card collection-panel" aria-label="捏捏收藏"><h2><button id="collection-toggle" type="button" aria-expanded="true" aria-controls="collection-body">捏捏 <span id="found-count">0/6</span><i class="fold-chevron" aria-hidden="true"></i></button></h2><span id="room-count" class="story-sr" aria-live="polite">0 / 6</span><div id="collection-body"><div id="collection" class="collection"></div></div></section></aside></div><dialog id="welcome" class="welcome-screen" aria-labelledby="welcome-title" hidden>
+ <section class="welcome-card story-card" tabindex="-1">
+  <button id="story-sound" class="story-sound" type="button" aria-pressed="true" aria-label="关闭剧情声音"><span class="music-note" aria-hidden="true">♫</span></button>
+  <h2 id="welcome-title">欢迎回家</h2>
+  <div class="story-copy" aria-busy="true"><p><span id="story-text" aria-hidden="true"></span><span class="story-cursor" aria-hidden="true"></span></p></div>
+  <p id="story-announcement" class="story-sr" role="status" aria-live="polite" aria-atomic="true"></p>
+  <button id="start" class="primary story-reply" type="button" disabled>对啊，好累啊....</button>
+  <button id="story-complete" class="text-btn" type="button" hidden>显示整句</button>
+  <small id="story-audio-hint"></small>
+ </section>
+</dialog>
+
+</main><dialog id="squish-dialog" aria-labelledby="squish-title"><div class="squish-top"><div><p class="eyebrow">A SOFT LITTLE BREAK</p><h2 id="squish-title"></h2><p id="material-note"></p></div><button id="back" class="squish-close" type="button" aria-label="关闭捏捏，返回房间">×</button></div><div class="squish-surface"><div id="room-player" aria-label="找到的立体捏捏"></div></div></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title">
+<div class="help-heading"><h2 id="help-title">怎么找？</h2><button id="help-close" class="icon-btn" type="button" aria-label="关闭帮助" autofocus>×</button></div>
+<section><h3>怎么移动视角</h3><p>拖动旋转，滚轮缩放。按住 Shift 拖动可平移。双击地板看局部，点「返回全景」回到整屋。</p></section>
+<section><h3>怎么找和捏</h3><p>点家具靠近，再点一次试着挪开。发现捏捏就点开，捏一下即完成。点右上角收藏可以再玩。</p></section>
+<section><h3>怎么使用工具</h3><p>在局部视角点工具拿起，再点要浇水或清扫的地方。按 Esc 或在这里放回工具。</p><div id="help-tool-actions" hidden><button type="button" class="room-prompt" id="tool-destination"></button><button type="button" class="room-prompt" id="tool-return"></button></div></section>
+<label class="keyboard-choice"><input type="checkbox" id="keyboard-choice" aria-controls="keyboard-panel"> 显示键盘探索面板</label><p class="keyboard-note">关闭帮助后，可用 Tab 选择、回车操作。</p>
+</dialog>
+<dialog id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">重新整理这个小房间？</h2><p>六个捏捏、物件和浇花扫地互动都会恢复初始状态，并从回家剧情重新开始。</p><div class="dialog-actions"><button id="cancel-reset" class="quiet-btn">再玩一会儿</button><button id="confirm-reset" class="primary">重新开始</button></div></dialog>
+<div id="toast" class="room-prompt" role="status" aria-live="polite"></div><script type="module">const BUILD='local-development-2026-10-19';
+const OBJECTS=Object.freeze(['cushion','basket_pillow','box','book','plant','watering_can','broom','dust','curtain','lamp','floor_lamp','wardrobe','clothes','rug','wardrobe_drawer']);
+// The keys identify saved hiding spots. The display design can change independently.
+const TOYS=Object.freeze({
+ ghost:{name:'雪梨',playName:'一颗大雪梨',squishyId:'SQ022',shape:'pear',material:'jelly',hiddenBy:'clothes',requires:['wardrobe','clothes'],color:'#F2D98E',emoji:'🍐'},
+ pumpkin:{name:'南瓜',playName:'一个扁南瓜',squishyId:'SQ002',shape:'pumpkin',material:'jelly',hiddenBy:'cushion',color:'#EF8C36',faceDetails:false,emoji:'🎃'},
+ bunny:{name:'脆皮苹果',playName:'一个大苹果',squishyId:'SQ010',shape:'apple',material:'crisp',hiddenBy:'box',model:'crisp-apple/crisp-apple.glb?v=round-apple-20261206',emoji:'🍎'},
+ burger:{name:'脆皮汉堡',playName:'一个香喷喷汉堡',squishyId:'SQ004',shape:'burger',material:'crisp',hiddenBy:'rug',model:'crisp-apple/burger/model.glb',emoji:'🍔'},
+ koi:{name:'锦鲤果冻',playName:'一条锦鲤',squishyId:'SQ005',shape:'koi',material:'jelly',hiddenBy:'basket_pillow',color:'#F7C96A',emoji:'🐟'},
+ gardenia:{name:'栀子花',playName:'一朵栀子花',squishyId:'SQ023',shape:'gardenia',material:'crisp',hiddenBy:'plant',model:'assets/blender/gardenia-bloom.glb',emoji:'🌼'}
+});
+const canDiscover=(s,id)=>id==='gardenia'?!!s.gardeniaBloomed:!!TOYS[id]&&(TOYS[id].requires||[TOYS[id].hiddenBy]).every(k=>s.objects[k]);
+const gardeniaRevealed=s=>!!s.gardeniaBloomed&&!s.toys.gardenia?.found;
+const known=id=>typeof id==='string'&&Object.hasOwn(TOYS,id);
+const TOY_IDS=Object.keys(TOYS);
+const roomCompleted=s=>TOY_IDS.every(id=>s.toys[id].popped);
+const collectionCelebrationDue=s=>s.screen==='room'&&!s.activeToy&&TOY_IDS.every(id=>s.toys[id].found)&&!s.events.some(e=>e.type==='collection_celebrated');
+const collectionCardOpen=s=>TOY_IDS.every(id=>s.toys[id].found)&&s.events.some(e=>e.type==='collection_celebrated')&&!s.events.some(e=>e.type==='collection_card_closed');
+const emptyToy=()=>({found:false,steps:0,popped:false});
+function createState(attemptId){return{schema:6,basketLeftMoved:false,heldTool:null,gardeniaBloomed:false,lightOverrides:{lamp:null,floor_lamp:null},build:BUILD,traffic:'development',attemptId,screen:'welcome',activeToy:null,objects:Object.fromEntries(OBJECTS.map(id=>[id,false])),toys:Object.fromEntries(TOY_IDS.map(id=>[id,emptyToy()])),tasks:{water:'idle',sweep:'idle'},events:[],processed:[]}}
+function act(input,event,now=0){
+ if(!event||typeof event.id!=='string'||input.processed.includes(event.id))return input;
+ if(event.type==='reset'){const fresh=createState(event.attemptId);fresh.screen='room';fresh.events.push({seq:1,type:'attempt_started',at_ms:0,attempt:fresh.attemptId,build:BUILD,traffic:'development',target:'replay'});return fresh}
+ const s=structuredClone(input),target=event.target;
+ const log=(type,extra={})=>s.events.push({seq:s.events.length+1,type,at_ms:Math.max(0,Number.isFinite(now)?now:0),attempt:s.attemptId,build:BUILD,traffic:'development',target:target??null,...extra});
+ const invalid=()=>log('product_error',{target:'invalid_action'});
+ if(event.type==='start'){if(s.screen==='welcome'){s.screen='room';log('attempt_started')}}
+ else if(event.type==='object'){
+  if(s.screen!=='room'||s.activeToy||!OBJECTS.includes(target)||target==='clothes'&&!s.objects.wardrobe)invalid();
+  else{
+   if(['lamp','floor_lamp'].includes(target)&&event.lightOn!==undefined&&typeof event.lightOn!=='boolean'){invalid();s.processed.push(event.id);return s}
+   if(['watering_can','broom'].includes(target)){
+    const taking=s.heldTool!==target;
+    if(s.heldTool)s.objects[s.heldTool]=false;
+    s.heldTool=taking?target:null;s.objects[target]=taking;
+    log(taking?'tool_picked_up':'tool_returned');
+   }else if(target==='plant'&&s.heldTool==='watering_can'){
+    s.gardeniaBloomed=true;s.tasks.water='done';s.objects.watering_can=false;s.heldTool=null;log('plant_watered');
+   }else if(target==='dust'&&s.heldTool==='broom'){
+    s.tasks.sweep='done';s.objects.broom=false;s.heldTool=null;log('floor_swept');
+   }else if(target==='basket_pillow'&&event.side==='left'&&!s.heldTool){
+    s.basketLeftMoved=!s.basketLeftMoved;log('object_interacted',{side:'left'});
+   }else if(!s.heldTool){
+    s.objects[target]=!s.objects[target];
+    if(['lamp','floor_lamp'].includes(target))s.lightOverrides[target]=event.lightOn??(s.lightOverrides[target]!==true);
+    log('object_interacted',['lamp','floor_lamp'].includes(target)?{on:s.lightOverrides[target]}:{});
+   }
+  }
+ }
+ else if(event.type==='tidy'){
+  if(s.screen!=='room'||s.activeToy)invalid();
+  else{
+   const closed=OBJECTS.filter(id=>!['lamp','floor_lamp'].includes(id)&&(s.objects[id]||(id==='basket_pillow'&&s.basketLeftMoved)));
+   s.heldTool=null;s.basketLeftMoved=false;for(const id of closed)s.objects[id]=false;
+   log('room_tidied',{target:'room',closed});
+  }
+ }
+ else if(event.type==='toy'){
+  if(s.screen!=='room'||!known(target))invalid();
+  else{const toy=s.toys[target];if(toy.found||(!s.heldTool&&canDiscover(s,target))){if(!toy.found){toy.found=true;log('toy_found')}s.activeToy=target;log('toy_view_opened')}}
+ }
+ else if(event.type==='squeeze'){
+  if(s.screen==='room'&&known(target)&&s.activeToy===target&&s.toys[target].found){
+   const toy=s.toys[target];
+   toy.steps++;log('squeeze_completed',{step:toy.steps});
+   if(!toy.popped){
+    toy.popped=true;log('toy_popped');
+    if(roomCompleted(s)&&!s.events.some(e=>e.type==='room_completed'))log('room_completed',{target:'room'});
+   }
+  }
+ }
+ else if(event.type==='celebrate_collection'){if(collectionCelebrationDue(s))log('collection_celebrated',{target:'room'})}
+ else if(event.type==='dismiss_collection'){if(s.screen==='room'&&!s.activeToy&&collectionCardOpen(s))log('collection_card_closed',{target:'room'})}
+ else if(event.type==='back'){s.activeToy=null}
+ else if(event.type==='help'){log('help_requested')}
+ else if(event.type==='miss'){if(s.screen==='room')log('room_empty_click')}
+ else invalid();
+ s.processed.push(event.id);if(s.processed.length>2000)s.processed.shift();return s;
+}
+// Validate a save against its own historical format before translating any fields.
+const legacyObjects=OBJECTS.map(id=>id==='basket_pillow'?'cabinet':id);
+const objectKeys=v=>v===1?legacyObjects.slice(0,10):v===2?legacyObjects.slice(0,12):v===3?legacyObjects:OBJECTS;
+const toyKeys=v=>v<=2?['ghost','pumpkin','bunny']:v<=4?TOY_IDS.filter(id=>id!=='gardenia'):TOY_IDS;
+const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+const exactKeys=(x,keys)=>record(x)&&Object.keys(x).length===keys.length&&keys.every(id=>Object.hasOwn(x,id));
+
+function restoreState(raw){
+ try{
+  const s=JSON.parse(raw),v=s?.schema;
+  if(!Number.isInteger(v)||v<1||v>6||s.build!==BUILD||s.traffic!=='development'||
+     typeof s.attemptId!=='string'||!/^[-a-zA-Z0-9_]{1,80}$/.test(s.attemptId)||
+     !(v<6?['welcome','room','result']:['welcome','room']).includes(s.screen))return null;
+  const ids=toyKeys(v),objects=objectKeys(v);
+  if(!exactKeys(s.objects,objects)||!objects.every(id=>typeof s.objects[id]==='boolean')||!exactKeys(s.toys,ids))return null;
+  for(const id of ids){
+   const t=s.toys[id];
+   if(!record(t)||typeof t.found!=='boolean'||typeof t.popped!=='boolean'||
+      !Number.isSafeInteger(t.steps)||t.steps<0||(!t.found&&t.steps!==0))return null;
+   if(v<6?(t.steps>4||t.popped!==(t.steps===4)):t.popped!==(t.steps>0))return null;
+  }
+  if(v<6&&(s.screen==='result')!==ids.every(id=>s.toys[id].popped))return null;
+  if(s.activeToy!==null&&(s.screen!=='room'||!ids.includes(s.activeToy)||!s.toys[s.activeToy].found))return null;
+  if(s.screen==='welcome'&&ids.some(id=>s.toys[id].found))return null;
+  if(!exactKeys(s.tasks,['water','sweep'])||!Object.values(s.tasks).every(x=>['idle','active','done'].includes(x)))return null;
+  if(v>=2&&(!exactKeys(s.lightOverrides,['lamp','floor_lamp'])||!Object.values(s.lightOverrides).every(x=>x===null||typeof x==='boolean')))return null;
+  if(v>=5&&(![null,'watering_can','broom'].includes(s.heldTool)||typeof s.gardeniaBloomed!=='boolean'||
+     s.objects.watering_can!==(s.heldTool==='watering_can')||s.objects.broom!==(s.heldTool==='broom')||
+     (s.toys.gardenia.found&&!s.gardeniaBloomed)))return null;
+  if(!Array.isArray(s.processed)||s.processed.some(id=>typeof id!=='string')||!Array.isArray(s.events))return null;
+  for(let i=0;i<s.events.length;i++){
+   const e=s.events[i];
+   if(!record(e)||e.seq!==i+1||e.attempt!==s.attemptId||e.build!==BUILD||e.traffic!=='development'||
+      !Number.isFinite(e.at_ms)||e.at_ms<0||typeof e.type!=='string')return null;
+  }
+  if(s.basketLeftMoved===undefined)s.basketLeftMoved=false;
+  if(typeof s.basketLeftMoved!=='boolean')return null;
+  if(v===6)return s;
+  if(v===1){
+   s.objects.floor_lamp=s.objects.lamp;s.objects.wardrobe=s.objects.cabinet;
+   s.lightOverrides={lamp:s.objects.lamp?true:null,floor_lamp:s.objects.lamp?true:null};
+  }
+  if(v<=2){
+   Object.assign(s.objects,{clothes:false,rug:false,wardrobe_drawer:false});
+   Object.assign(s.toys,{burger:emptyToy(),koi:emptyToy()});
+  }
+  if(v<=3){delete s.objects.cabinet;s.objects.basket_pillow=false}
+  if(v<=4){
+   s.toys.gardenia=emptyToy();s.heldTool=null;s.gardeniaBloomed=s.tasks.water==='done';
+   s.objects.watering_can=false;s.objects.broom=false;
+  }
+  // Old steps represent real gestures; migration never manufactures historical events.
+  for(const toy of Object.values(s.toys))toy.popped=toy.steps>0;
+  if(s.screen==='result')s.screen='room';
+  s.schema=6;return s;
+ }catch{return null}
+}
+
+const {createRoomMusic}=await import('./room-music.mjs?v=78da150b016c');
+const {mountWelcomeStory}=await import('./welcome-story.mjs?v=6421bbadadd4');
+const {mountSquishy}=await import('./squishies/engine.mjs?v=ecb48301fefb');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const uid=()=>`dev_${globalThis.crypto?.randomUUID?.()??`${Date.now()}_${Math.random().toString(36).slice(2)}`}`;
+const STORAGE='comm7660-phase2-bedroom-session-v1';
+let saved=null,storageAvailable=true;try{saved=sessionStorage.getItem(STORAGE)}catch{storageAvailable=false}
+let state=restoreState(saved)||createState(uid()),clockStart=performance.now(),elapsedBase=state.events.at(-1)?.at_ms||0,soundOn=true,toastTimeout,dialogToy=null;
+try{soundOn=sessionStorage.getItem('comm7660-room-sound')!=='off'}catch{}
+const dialog=$('#squish-dialog');let player=null,playerHost=null;
+let roomScene,welcomeStory,arrivalPending=true;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let audio;
+function getAudio(){return audio??=new(window.AudioContext||window.webkitAudioContext)()}
+const music=createRoomMusic(getAudio);
+const lineup=$('#collection-lineup');let lineupTimer;
+const ribbons=lineup.querySelector('.lineup-confetti');
+function finishLineupEffects(){
+ clearTimeout(lineupTimer);lineup.classList.remove('celebrating');ribbons.replaceChildren();music.stopCue();
+}
+function hideLineup(){
+ finishLineupEffects();lineup.hidden=true;$('#lineup-announcement').textContent='';
+}
+function showerRibbons(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const colors=['#9ead87','#ddaf71','#cc8876','#98b5ac','#c2a6ab'];
+ for(let i=0;i<18;i++){
+  const bit=document.createElement('i');bit.style.cssText=`left:${-4+i*108/17}%;--dx:${((i*23)%51)-25}px;--spin:${(i%2?-1:1)*(125+(i*29)%170)}deg;--wait:${(i*107)%420}ms;--fall:${1650+(i*71)%610}ms;--ink:${colors[i%colors.length]}`;ribbons.append(bit);
+ }
+}
+function syncMusic(){
+ const mode=arrivalPending||state.screen!=='room'?'story':state.activeToy?'toy':'room';
+ music.sync(mode,soundOn,!document.hidden);
+ if(mode==='story'&&!lineup.hidden)hideLineup();
+ else if((mode==='toy'||document.hidden)&&lineup.classList.contains('celebrating'))finishLineupEffects();
+}
+function celebrateIfReady(){
+ if(arrivalPending||document.hidden||state.activeToy||state.screen!=='room'||!lineup.hidden)return;
+ const first=collectionCelebrationDue(state);
+ if(!first&&!collectionCardOpen(state))return;
+ if(first){state=act(state,{id:uid(),type:'celebrate_collection'},Math.round(elapsedBase+performance.now()-clockStart));persist()}
+ lineup.hidden=false;$('#lineup-announcement').textContent=$('#lineup-message').textContent;
+ if(first){
+  lineup.classList.add('celebrating');showerRibbons();void music.celebrate();
+  lineupTimer=setTimeout(finishLineupEffects,3000);
+ }
+}
+lineup.addEventListener('click',e=>e.stopPropagation());
+$('#lineup-close').onclick=()=>{hideLineup();send('dismiss_collection');$('#room-canvas').focus({preventScroll:true})};
+document.addEventListener('visibilitychange',()=>{syncMusic();celebrateIfReady()});
+for(const event of ['pointerdown','keydown'])document.addEventListener(event,()=>music.retry(),{passive:true});
+function notify(message){$('#toast').textContent=message;$('#toast').classList.add('show');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>$('#toast').classList.remove('show'),2400)}
+function persist(){try{sessionStorage.setItem(STORAGE,JSON.stringify(state))}catch{if(storageAvailable){notify('本机存储暂不可用，本次仍可继续玩。');storageAvailable=false}}}
+function send(type,target,extra={}){const previousScreen=state.screen;if(type==='reset'){arrivalPending=true;clearRoomOverlays();clockStart=performance.now();elapsedBase=0;clearTimeout(toastTimeout);$('#toast').classList.remove('show')}state=act(state,{id:uid(),type,target,...extra},Math.round(elapsedBase+performance.now()-clockStart));persist();render();if(previousScreen!==state.screen)window.scrollTo({top:0,behavior:'instant'})}
+function paintLightSwitches(actual=roomScene?.getLightStatus()||{lamp:false,floor_lamp:false}){for(const id of ['lamp','floor_lamp']){const el=$(`[data-object="${id}"]`);if(!el)continue;const on=state.lightOverrides?.[id]??actual[id];el.setAttribute('aria-pressed',String(on));el.textContent=`${id==='lamp'?'卧室灯光':'落地灯'} · ${on?'已开启':'已关闭'}`}}
+const objectNotes={wardrobe:['衣柜打开了，里面挂着几件衣服。','衣柜门轻轻合上了。'],clothes:['衣服向两侧收拢了，看看后面。','衣服恢复原位了。'],rug:['客厅圆毯的边缘掀起来了。','地毯铺平了。'],wardrobe_drawer:['毛巾抽屉拉开了。','毛巾抽屉收好了。'],cushion:['沙发靠枕挪开了。','沙发靠枕恢复原位了。'],basket_pillow:['吊篮靠枕挪开了，看看后面。','吊篮靠枕放回去了。'],box:['书房桌抽屉拉开了，里面有什么呢？','书房桌抽屉收好了。'],book:['书柜的书挪到一边了。','书柜的书恢复原位了。'],curtain:['两幅窗帘展开，盖住整面落地窗。','窗帘收回两侧，窗景露出来了。'],lamp:['灯亮了，暖暖的。','先让小灯休息吧。']};
+function bringCanvasIntoView(){const r=$('#room-canvas').getBoundingClientRect();if(r.top<8||r.bottom>innerHeight-12)$('#room-canvas').scrollIntoView({block:'center',behavior:reduced?'instant':'smooth'})}
+const helpDialog=$('#help-dialog'),weatherToggle=$('#weather-toggle'),weatherMenu=$('#weather-options'),keyboardPanel=$('#keyboard-panel');
+let pointed=null;
+function setWeatherOpen(open){
+ weatherToggle.setAttribute('aria-expanded',String(open));weatherMenu.inert=!open;
+}
+weatherToggle.onclick=()=>setWeatherOpen(weatherMenu.inert);
+document.addEventListener('pointerdown',e=>{if(!$('#room-toolbar').contains(e.target))setWeatherOpen(false)});
+$('#room-toolbar').addEventListener('focusout',e=>{if(!$('#room-toolbar').contains(e.relatedTarget))setWeatherOpen(false)});
+$('#room-toolbar').addEventListener('keydown',e=>{if(e.key==='Escape'&&!weatherMenu.inert){e.stopPropagation();setWeatherOpen(false);weatherToggle.focus()}});
+function setCollectionOpen(open){$('#collection-toggle').setAttribute('aria-expanded',String(open));$('#collection-body').hidden=!open}
+$('#collection-toggle').onclick=()=>setCollectionOpen($('#collection-body').hidden);
+function setKeyboardPanel(show){
+ $('#keyboard-choice').checked=show;keyboardPanel.hidden=!show;keyboardPanel.open=show;
+}
+$('#keyboard-choice').onchange=e=>setKeyboardPanel(e.target.checked);
+function hint(hit=pointed){
+ pointed=hit;let text='';
+ if(state.heldTool==='watering_can')text='点花盆浇水';
+ else if(state.heldTool==='broom')text='点二楼污渍清扫';
+ else if(hit?.error)text=hit.error;
+ const node=$('#room-hint');if(node.textContent!==text)node.textContent=text;node.hidden=!text;
+}
+function clearRoomOverlays(){pointed=null;setWeatherOpen(false);setCollectionOpen(true);setKeyboardPanel(false)}
+function interact(id,side){
+ if(!OBJECTS.includes(id))return;
+ const leftPillow=id==='basket_pillow'&&side==='left';
+ const held=state.heldTool,wasBloomed=state.gardeniaBloomed,isLight=['lamp','floor_lamp'].includes(id),actual=state.lightOverrides?.[id]??roomScene?.getLightStatus()?.[id]??false;
+ if(id==='dust'&&held!=='broom'){
+  if(state.tasks.sweep!=='done')notify('这里有污渍，去拿扫把扫一下吧');
+  return;
+ }
+ send('object',id,isLight?{lightOn:!actual}:leftPillow?{side:'left'}:{});playSound('object');
+ if(id==='watering_can'){if(!state.heldTool)notify('花洒已归位。')}
+ else if(id==='plant')notify(held==='watering_can'?(wasBloomed?'浇好水了。':'栀子花开了。'):wasBloomed?'栀子花开着。':'花洒就在旁边，拿起来给绿植浇水吧。');
+ else if(id==='broom'){if(!state.heldTool)notify('扫把已归位。')}
+ else if(id==='dust')notify('地毯扫干净啦，扫把已放回原位。');
+ else notify((isLight?`${id==='lamp'?'卧室灯光':'落地灯'}${state.lightOverrides?.[id]?'已开启':'已关闭'}。`:id==='curtain'?(state.objects.curtain?'两幅窗帘展开，盖住整面落地窗。':'窗帘收回两侧，窗景露出来了。'):objectNotes[id]?.[(leftPillow?state.basketLeftMoved:state.objects[id])?0:1])||'轻轻挪一挪。');
+}
+function requestObject(id,side){if(state.screen!=='room'||state.activeToy||!OBJECTS.includes(id))return;if(['watering_can','broom'].includes(id)||state.heldTool){interact(id,side);return;}if(!roomScene){interact(id,side);return}const step=roomScene.activateObject(id);if(step==='action')interact(id,side);else if(step==='focus'){bringCanvasIntoView();hint({action:id})}}
+$('#tool-destination').onclick=()=>{if(state.heldTool)roomScene?.focusZone(state.heldTool==='broom'?'upper':'living')};
+$('#tool-return').onclick=()=>{
+ if(state.heldTool){interact(state.heldTool);$('#help-close').focus({preventScroll:true})}
+};
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!arrivalPending&&state.screen==='room'&&!state.activeToy&&state.heldTool&&!document.querySelector('dialog[open]')){
+  e.preventDefault();interact(state.heldTool);
+ }
+});
+function paintToolControls(){
+ const held=state.screen==='room'&&!state.activeToy&&state.heldTool;
+ $('#help-tool-actions').hidden=!held;
+ if(!held)return;
+ $('#tool-destination').textContent=held==='broom'?'去二楼清扫':'去客厅浇花';
+ $('#tool-return').textContent=held==='broom'?'放回扫把':'放回花洒';
+ $('#tool-return').title='放回原位（Esc）';
+}
+function returnOverview(){if(state.screen!=='room'||state.activeToy)return;if(state.heldTool){roomScene?.home();return}send('tidy');roomScene?.resetScene();const button=$('[data-gesture="bed-blanket"]');button.setAttribute('aria-pressed','false');button.textContent='掀开被角';hint(null);notify('物件已经收好，回到小屋全景。')}
+function triggerBedGesture(id){if(state.screen!=='room'||state.activeToy)return;const result=roomScene?.bedGesture(id);if(result)bringCanvasIntoView();else notify($('#room-canvas').dataset.bed==='loading'?'床上的模型还在加载，请稍等一下。':'床品互动暂不可用，其他物件仍可探索。')}
+function triggerDetailDrawer(id){if(state.screen!=='room'||state.activeToy)return;const result=roomScene?.activateDetailDrawer(id);if(result)bringCanvasIntoView();if(result==='focus')hint({action:id});else if(!result)notify('抽屉还在加载，请稍等一下。')}
+function openGardenia(){if(state.screen==='room'&&!state.activeToy&&gardeniaRevealed(state))send('toy','gardenia')}
+function crispFrame(shape,name){
+ const frame=document.createElement('iframe');
+ frame.allow="camera 'self'";
+ frame.title=`${name}试玩`;
+ const params=new URLSearchParams({toy:shape,embed:'1',attempt:state.attemptId,sound:soundOn?'on':'off'});
+ frame.src=`crisp-apple/?${params}`;
+ return frame;
+}
+$('#gardenia-reveal').onclick=openGardenia;
+// Keep each collection button in the DOM so repeated squeezes and dialog close
+// preserve keyboard focus on the button that opened it.
+const collectionRows=Object.entries(TOYS).map(([id,t])=>{
+ const button=document.createElement('button');button.type='button';button.dataset.collect=id;
+ button.innerHTML='<span class="collect-icon" aria-hidden="true"></span><span><b></b><small></small></span><i aria-hidden="true"></i>';
+ button.onclick=()=>send('toy',id);$('#collection').append(button);
+ const slot=button.querySelector('.collect-icon'),question=document.createTextNode('?');
+ const svgNS='http://www.w3.org/2000/svg',icon=document.createElementNS(svgNS,'svg'),use=document.createElementNS(svgNS,'use');
+ icon.setAttribute('viewBox','0 0 48 48');icon.setAttribute('focusable','false');
+ use.setAttribute('href','#collect-art-'+t.shape);icon.append(use);
+ return {id,t,button,slot,icon,question};
+});
+function paintCollection(){
+ for(const {id,t,button,slot,icon,question} of collectionRows){
+  const {found,popped}=state.toys[id],name=found?t.name:'';
+  const label=popped?'已捏过 · 再玩':found?'已发现 · 待捏':'尚未发现';
+  button.className='collect-toy'+(found?' found':'')+(popped?' popped':'');button.disabled=!found;
+  const art=found?icon:question;if(slot.firstChild!==art)slot.replaceChildren(art);
+  button.querySelector('b').textContent=name;
+  button.querySelector('small').textContent=found?label:'';button.querySelector('i').textContent=popped?'✓':found?'↗':'';
+  button.setAttribute('aria-label',found?name+'，'+label:'还没找到');button.title=found?name+'，'+label:'';
+ }
+}
+function render(){
+ roomScene?.update(state);
+ paintToolControls();hint();
+ const flowersReady=state.screen==='room'&&!state.heldTool&&gardeniaRevealed(state);
+ $('#gardenia-reveal').hidden=!flowersReady;
+ welcomeStory?.setVisible(arrivalPending||state.screen==='welcome');$('.play-layout').inert=arrivalPending||state.screen!=='room';
+ const total=Object.keys(TOYS).length,found=Object.values(state.toys).filter(t=>t.found).length,popped=Object.values(state.toys).filter(t=>t.popped).length;
+ $('#found-count').textContent=`${found}/${total}`;$('#room-count').textContent=`${popped} / ${total}`;
+ paintCollection();
+ for(const id of OBJECTS){const el=$(`[data-object="${id}"]`);el.dataset.open=String(state.objects[id]);el.setAttribute('aria-pressed',String(state.objects[id]));if(id==='curtain'){const label=state.objects.curtain?'收起落地窗帘':'展开落地窗帘';el.textContent=label;el.setAttribute('aria-label',label)}if(id==='plant')el.classList.toggle('plant-watered',state.tasks.water==='done');if(id==='dust'){el.classList.toggle('dust-cleaned',state.tasks.sweep==='done');el.tabIndex=0}}
+ for(const [id,toy] of Object.entries(TOYS)){const el=$(`[data-toy="${id}"]`),visible=state.screen==='room'&&canDiscover(state,id)&&!state.toys[id].found;el.classList.toggle('visible',visible);el.tabIndex=visible?0:-1;el.setAttribute('aria-hidden',String(!visible))}
+ $('[data-basket-side="left"]').setAttribute('aria-pressed',String(state.basketLeftMoved));
+ $('[data-object="clothes"]').disabled=!state.objects.wardrobe;
+ paintLightSwitches();
+ if(!arrivalPending&&state.activeToy&&state.screen==='room'){
+  if(!dialog.open)dialog.showModal();if(dialogToy!==state.activeToy)loadToy(state.activeToy);
+  const t=TOYS[state.activeToy],item=state.toys[state.activeToy],crisp=t.material==='crisp';
+  $('#squish-title').textContent=t.playName;
+  $('#material-note').textContent=crisp?'脆皮捏捏':'果冻捏捏';
+  const surface=$('#room-player');Object.assign(surface.dataset,{steps:String(item.steps),squishyId:t.squishyId,material:t.material});
+ }else if(dialog.open){dialog.close();player?.destroy();player=null;playerHost=null;dialogToy=null;$('#room-player').replaceChildren()}
+ document.body.dataset.screen=state.screen;$('#room').dataset.popped=String(popped);$('#room').dataset.found=String(found);
+ syncMusic();celebrateIfReady();
+}
+$('#help').onclick=()=>{send('help');setWeatherOpen(false);hint(null);helpDialog.showModal()};
+helpDialog.addEventListener('cancel',e=>e.preventDefault());
+$('#help-close').onclick=()=>{helpDialog.close();$('#help').focus({preventScroll:true})};
+$$('[data-object],[data-basket-side]').forEach(el=>{el.addEventListener('click',e=>{e.stopPropagation();requestObject(el.dataset.object??'basket_pillow',el.dataset.basketSide)})});
+for(const button of keyboardPanel.querySelectorAll('button')){
+ const show=()=>hint({action:button.dataset.object||button.dataset.detail});
+ button.addEventListener('focus',show);button.addEventListener('mouseenter',show);
+ button.addEventListener('blur',()=>hint(null));button.addEventListener('mouseleave',()=>hint(null));
+}
+$$('[data-inspect]').forEach(el=>el.onclick=()=>{if(state.screen==='room'&&!state.activeToy)roomScene?.focusObject(el.dataset.inspect)});
+$$('[data-zone]').forEach(el=>el.onclick=()=>{if(state.screen==='room'&&!state.activeToy&&roomScene?.focusZone(el.dataset.zone))bringCanvasIntoView()});
+$$('[data-gesture]').forEach(el=>{el.onclick=e=>{e.stopPropagation();triggerBedGesture(el.dataset.gesture)}});
+$$('[data-detail]').forEach(el=>{el.onclick=e=>{e.stopPropagation();triggerDetailDrawer(el.dataset.detail)}});
+$$('[data-toy]').forEach(el=>{const open=()=>{if(el.classList.contains('visible')){send('toy',el.dataset.toy);playSound('found')}};el.onclick=e=>{e.stopPropagation();open()};el.onkeydown=e=>{if(['Enter',' '].includes(e.key)&&!e.repeat){e.preventDefault();open()}}});
+$('#room').addEventListener('click',e=>{if(!e.target.closest('canvas,button,summary,[data-object],[data-toy]')){send('miss');hint(null)}});
+function back(){send('back')};$('#back').onclick=back;dialog.addEventListener('cancel',e=>{e.preventDefault();back()});
+const resetDialog=$('#reset-dialog');$('#reset').onclick=()=>resetDialog.showModal();$('#cancel-reset').onclick=()=>resetDialog.close();$('#confirm-reset').onclick=()=>{resetDialog.close();send('reset',null,{attemptId:uid()});void welcomeStory?.unlock()};
+function paintSound(){try{sessionStorage.setItem('comm7660-room-sound',soundOn?'on':'off')}catch{}syncMusic();const button=$('#sound');button.setAttribute('aria-pressed',String(soundOn));button.setAttribute('aria-label',soundOn?'关闭声音':'开启声音');button.title=button.getAttribute('aria-label');welcomeStory?.syncSound()}
+$('#sound').onclick=()=>{soundOn=!soundOn;paintSound();if(state.screen==='welcome'){if(soundOn)void welcomeStory?.unlock()}else{if(soundOn)playSound('found');notify(soundOn?'声音已开启':'声音已关闭')}};
+
+function playSound(type){if(!soundOn)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();audio.resume();const now=audio.currentTime;if(type==='crack'||type==='pop'){const len=type==='pop'?.24:.10,buf=audio.createBuffer(1,Math.ceil(audio.sampleRate*len),audio.sampleRate),data=buf.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/data.length,2);const src=audio.createBufferSource(),filter=audio.createBiquadFilter(),gain=audio.createGain();src.buffer=buf;filter.type='highpass';filter.frequency.value=type==='pop'?500:1700;gain.gain.value=.3;src.connect(filter).connect(gain).connect(audio.destination);src.start(now)}else{const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.setValueAtTime(type==='gel'?240:type==='found'?550:380,now);o.frequency.exponentialRampToValueAtTime(type==='gel'?90:440,now+.17);g.gain.setValueAtTime(.001,now);g.gain.linearRampToValueAtTime(.13,now+.015);g.gain.exponentialRampToValueAtTime(.001,now+.2);o.connect(g).connect(audio.destination);o.start(now);o.stop(now+.21)}}catch{}}
+// The pear is upright and the koi is long. Fit their resting silhouettes independently.
+const jellyFraming={
+ pear:{scale:1.52,minAspect:.94},
+ pumpkin:{scale:1.50,minAspect:.95},
+ koi:{scale:1.18,minAspect:.94}
+};
+function loadToy(id){
+ player?.destroy();dialogToy=id;
+ const t=TOYS[id],surface=$('#room-player');
+ if(t.material==='crisp'){
+  playerHost=crispFrame(t.shape,t.playName);surface.replaceChildren(playerHost);
+  player={frame:playerHost,destroy(){this.frame.contentWindow?.dispatchEvent(new Event('room-player-dispose'));this.frame.remove()}};
+  return;
+ }
+ playerHost=document.createElement('div');surface.replaceChildren(playerHost);
+ const design={id:t.squishyId,name:t.playName,face:t.shape,shape:t.shape,material:t.material,faceDetails:t.faceDetails,bodyColor:t.color,theme:'果冻捏捏',defaultColor:0,emoji:t.emoji,status:'playable'};
+ player=mountSquishy(playerHost,{compact:true,roomControls:true,framing:{...jellyFraming[t.shape],referenceHeight:()=>parseFloat(getComputedStyle(surface).getPropertyValue('--room-play-height'))},design,procedural:true,finishStyle:'painted',sound:soundOn,onGesture(){
+  if(state.activeToy===id)send('squeeze',id);
+ }});
+}
+window.addEventListener('message',event=>{
+ const id=state.activeToy,message=event.data;
+ if(!id||!player?.frame||event.source!==player.frame.contentWindow||event.origin!==location.origin||message?.attempt!==state.attemptId||message.toy!==TOYS[id].shape)return;
+ if(message.type==='crisp-room-strike')send('squeeze',id);
+ if(message.type==='crisp-room-back')back();
+});
+$('.toy-finds').innerHTML=Object.entries(TOYS).map(([id,t])=>`<button class="hidden-toy room-prompt" data-toy="${id}" tabindex="-1" aria-label="发现${t.name}，开始捏捏">发现${t.name} ↗</button>`).join('');
+$$('[data-toy]').forEach(el=>el.onclick=()=>{if(el.classList.contains('visible'))send('toy',el.dataset.toy)});
+welcomeStory=mountWelcomeStory($('#welcome'),{onEnter:()=>{arrivalPending=false;ensureRoomScene();if(state.screen==='welcome')send('start');else render();$('#room-canvas').focus({preventScroll:true})},getAudioContext:getAudio,getSoundEnabled:()=>soundOn,onSoundToggle:()=>{soundOn=!soundOn;paintSound()},reducedMotion:reduced});
+paintSound();
+render();if(saved&&!restoreState(saved))notify('保存的本地状态无法读取，已恢复新的小房间。');
+
+let roomSceneStarted=false;
+function ensureRoomScene(){if(roomSceneStarted)return;roomSceneStarted=true;
+import('./room3d.mjs?v=d633e6a280f7').then(({mountRoom3D})=>{
+ try{roomScene=mountRoom3D($('#room-canvas'),{onLightsChange:actual=>paintLightSwitches(actual),onFocusChange:id=>{$('#room-home').hidden=!id;hint(id?{action:id}:null)},onDetailChange:(id,open)=>{const button=$(`[data-detail="${id}"]`);if(button){button.setAttribute('aria-pressed',String(open));button.textContent=`${open?'收起':'拉开'}${id==='bedside-drawer'?'床头柜':'化妆桌'}抽屉`}hint();notify(open?`${id==='bedside-drawer'?'床头柜':'化妆桌'}抽屉拉开了。`:'抽屉收好了。')},onObject:(id,side)=>{if(state.screen==='room'&&!state.activeToy)interact(id,side)},onFloor:returnOverview,onBedGesture:(id,open)=>{if(id==='bed-focus'){notify('已经靠近床了，再点被角就能掀开。');return}if(id==='bed-blanket'){const button=$('[data-gesture="bed-blanket"]');button.setAttribute('aria-pressed',String(open));button.textContent=open?'盖回被角':'掀开被角';notify(open?'被角轻轻掀起了。':'被角放回床上了。')}else if(id==='bed-pillow'){notify('枕头软软地凹下去，又弹回来了。');playSound('gel')}},onBonus:id=>{if(id==='gardenia')openGardenia()},onToy:id=>{if(state.screen==='room'&&!state.activeToy){send('toy',id);playSound('found')}},onMiss:()=>{if(state.screen==='room'&&!state.activeToy)send('miss')},onHint:hit=>hint(hit||null)});roomScene.update(state);
+ const skyButtons=$$('button[data-atmosphere]');
+ function chooseAtmosphere(id,immediate=false){
+  const current=skyButtons.find(b=>b.dataset.atmosphere===id);if(!current)return;
+  roomScene.setAtmosphere(id,immediate);
+  for(const b of skyButtons)b.setAttribute('aria-pressed',String(b===current));
+  weatherToggle.querySelector('use').setAttribute('href','#sky-'+id);
+  const label='切换天气，当前'+current.getAttribute('aria-label');weatherToggle.setAttribute('aria-label',label);weatherToggle.title=label;
+  if(!immediate)weatherToggle.focus({preventScroll:true});setWeatherOpen(false);
+  try{sessionStorage.setItem('comm7660-room-atmosphere',id)}catch{}
+ }
+ let initial='day';try{const last=sessionStorage.getItem('comm7660-room-atmosphere');if(skyButtons.some(b=>b.dataset.atmosphere===last))initial=last}catch{}
+ for(const b of skyButtons){b.disabled=false;b.onclick=()=>chooseAtmosphere(b.dataset.atmosphere)}
+ weatherToggle.disabled=false;chooseAtmosphere(initial,true);
+ $('#room-home').onclick=returnOverview}
+ catch(error){console.error('小屋三维场景启动失败',error);$('#room-error').hidden=false;$('#room-error').textContent='三维画面暂时无法显示。键盘探索面板仍可探索、寻找并完成房间。';setKeyboardPanel(true);$('#room-canvas').dataset.renderer='unavailable'}
+}).catch(()=>{$('#room-error').hidden=false;$('#room-error').textContent='三维组件未能载入，可用键盘探索面板继续探索。';setKeyboardPanel(true)});
+}
+if(!arrivalPending&&state.screen!=='welcome')ensureRoomScene();
+window.addEventListener('pagehide',event=>{if(!event.persisted){clearTimeout(lineupTimer);music.destroy();welcomeStory?.destroy();roomScene?.destroy()}});
+</script></body></html>

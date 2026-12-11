@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>苹果脆皮 · 寻软小屋</title>
+  <link rel="stylesheet" href="./studio.css?v=8b8e0df28dd5">
+</head>
+<body>
+  <script>if(new URLSearchParams(location.search).get('embed')==='1')document.body.dataset.embedded='';</script>
+  <main>
+    <header>
+      <a href="../house.html">← 捏捏屋</a>
+      <button id="audio" type="button" aria-pressed="true">声音开</button>
+    </header>
+    <section class="studio" aria-labelledby="title">
+      <div class="copy">
+        <h1 id="title">苹果脆皮</h1>
+        <p id="hint">点一下苹果，薄壳就会咔嚓裂开。</p>
+        <div class="actions">
+          <button id="replay" type="button" disabled>演示破壳</button>
+          <button id="reset" type="button" disabled>还原外壳</button>
+        </div>
+        <p class="tip">连点或按住拖动，壳片会继续剥落。拖空白处或按方向键翻面。</p>
+        <p id="status" role="status">正在加载苹果…</p>
+      </div>
+      <div class="stage" id="stage">
+        <canvas id="apple" tabindex="0" aria-label="苹果脆皮试玩。空格敲裂，方向键翻面。"></canvas>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./player.mjs?v=d1ac36306e22"></script>
+</body>
+</html>
