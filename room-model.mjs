@@ -4,7 +4,7 @@ import * as T from './vendor/three/three.module.js';
 import {RoundedBoxGeometry} from './vendor/three/RoundedBoxGeometry.js';
 import {entrySlipperParts} from './entry-slippers.mjs?v=4da172bf9cab';
 import {buildToyMesh} from './squishies/geometry3d.mjs?v=pear-crown-20261206';
-import {TOYS,canDiscover} from './core.mjs?v=9e8296e910c7';
+import {TOYS,canDiscover} from './core.mjs?v=f2e21c7dda84';
 // Original soft-toy atelier: all room forms, palette and layout are built here.
 export function buildRoomModel(){
  const root=new T.Group(),actions=new Map(),toys=new Map(),moving={};

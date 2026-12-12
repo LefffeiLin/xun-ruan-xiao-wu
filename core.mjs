@@ -13,6 +13,20 @@ export const canDiscover=(s,id)=>id==='gardenia'?!!s.gardeniaBloomed:!!TOYS[id]&
 export const gardeniaRevealed=s=>!!s.gardeniaBloomed&&!s.toys.gardenia?.found;
 const known=id=>typeof id==='string'&&Object.hasOwn(TOYS,id);
 const TOY_IDS=Object.keys(TOYS);
+const ROOM_CLUES={
+ bunny:'书房的桌子抽屉好像有东西',
+ gardenia:'沙发旁边的植物好像需要浇水',
+ ghost:'卧室衣柜里面好像有东西',
+ pumpkin:'沙发靠枕后面好像有东西',
+ burger:'客厅地毯下面好像有东西',
+ koi:'吊篮的靠枕后面好像有东西'
+};
+export function pickRoomClue(state,random=Math.random){
+ const clues=TOY_IDS.filter(id=>!state.toys[id].found).map(id=>ROOM_CLUES[id]);
+ if(!clues.length)return null;
+ if(clues.includes(state.activeClue))return state.activeClue;
+ return clues[Math.floor(random()*clues.length)];
+}
 export const roomCompleted=s=>TOY_IDS.every(id=>s.toys[id].popped);
 export const collectionCelebrationDue=s=>s.screen==='room'&&!s.activeToy&&TOY_IDS.every(id=>s.toys[id].found)&&!s.events.some(e=>e.type==='collection_celebrated');
 export const collectionCardOpen=s=>TOY_IDS.every(id=>s.toys[id].found)&&s.events.some(e=>e.type==='collection_celebrated')&&!s.events.some(e=>e.type==='collection_card_closed');

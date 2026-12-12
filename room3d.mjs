@@ -2,11 +2,11 @@ import {RectAreaLightUniformsLib} from './vendor/three/lights/RectAreaLightUnifo
 import * as T from './vendor/three/three.module.js';
 import {GLTFLoader} from './vendor/three/loaders/GLTFLoader.js';
 import {mergeGeometries} from './vendor/three/utils/BufferGeometryUtils.js';
-import {TOYS} from './core.mjs?v=9e8296e910c7';
-import {buildRoomModel} from './room-model.mjs?v=f3ecf48e4f4b';
+import {TOYS} from './core.mjs?v=f2e21c7dda84';
+import {buildRoomModel} from './room-model.mjs?v=7b4ee8834523';
 import {createBedMotion,pillowDentWeight,pillowHitFromLocal,pillowBodyScore,foldedQuiltPoint} from './bed-motion.mjs?v=basket-soft-cushions-20261115-v49';
 import {createAtmosphereTransition} from './room-atmospheres.mjs?v=furniture-detail-20261113-v22';
-import {createRoomView,roomActionStep,ROOM_ZONES,roomFloorZone,roomDragMode} from './room-camera.mjs?v=a75865c77eb4';
+import {createRoomView,roomActionStep,ROOM_ZONES,roomFloorZone,roomDragMode} from './room-camera.mjs?v=fdad16c5f447';
 // Only visible meshes contribute. This excludes hidden procedural substitutes
 // but includes the transparent repeat-sweep patch after the dirt disappears.
 function visibleBounds(node,relativeTo){
@@ -65,7 +65,7 @@ function includeMezzanineOcclusion(root){
  }});
 
 }
-export function mountRoom3D(canvas,{onObject,onToy,onBonus,onHint,onMiss,onFloor,onFocusChange,onLightsChange,onBedGesture,onDetailChange}={}){
+export function mountRoom3D(canvas,{firstFind,onObject,onToy,onBonus,onHint,onMiss,onFloor,onFocusChange,onLightsChange,onBedGesture,onDetailChange}={}){
  RectAreaLightUniformsLib.init();
  const scene=new T.Scene();scene.background=new T.Color('#F8F5F0');
  const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.8));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.NeutralToneMapping;renderer.toneMappingExposure=1.0;
@@ -89,11 +89,11 @@ export function mountRoom3D(canvas,{onObject,onToy,onBonus,onHint,onMiss,onFloor
  const toolOverlay=new T.Scene();toolOverlay.environment=environment.texture;toolOverlay.environmentIntensity=.6;
  toolOverlay.add(new T.HemisphereLight('#FFFFFF','#9AA486',2.1));const toolLight=new T.DirectionalLight('#FFF8E8',2.3);toolLight.position.set(-3,6,5);toolOverlay.add(toolLight);
  const toolHomes=new Map(['watering_can','broom'].map(id=>{const node=model.actions.get(id);return[id,{node,parent:node.parent,position:node.position.clone(),rotation:node.quaternion.clone(),scale:node.scale.clone()}]}));
- let carried=null,grabCursor=null,installParkedCan=null;const cursorPosition=new T.Vector2();
+ let carried=null,grabCursor=null;const cursorPosition=new T.Vector2();
  function syncCarriedTool(){
   const next=state?.screen==='room'&&!state.activeToy?state?.heldTool:null;
   if(carried===next)return;
-  if(carried){const h=toolHomes.get(carried);h.parent.add(h.node);h.node.position.copy(h.position);h.node.quaternion.copy(h.rotation);h.node.scale.copy(h.scale);if(carried==='watering_can'&&installParkedCan){installParkedCan();installParkedCan=null}}
+  if(carried){const h=toolHomes.get(carried);h.parent.add(h.node);h.node.position.copy(h.position);h.node.quaternion.copy(h.rotation);h.node.scale.copy(h.scale)}
   carried=next;if(carried){
    const h=toolHomes.get(carried);
    h.homeBounds=visibleBounds(h.node);
@@ -119,8 +119,28 @@ export function mountRoom3D(canvas,{onObject,onToy,onBonus,onHint,onMiss,onFloor
  }
  const bedMotion=createBedMotion();let cornerMeshes=[],cornerSide=1,pillowBody=null,pillowBaseline=null,pillowBounds=null,pillowMidY=0,pillowHit={x:0,z:0},previousDent=0,previousFold=0;
  const detailDrawers=Object.fromEntries([['vanity-drawer',.43]].map(([id,travel])=>[id,{node:model.root.getObjectByName(id),travel,open:false}]));
+ // A group counts only once its meshes have been installed. Keep failed
+ // groups queued so a retry doesn't duplicate meshes or reset the camera.
+ const pendingDetails=new Map();
+ let detailsInstalled=false,firstDraw;
+ async function loadDetails(onProgress){
+  if(detailsInstalled)return;
+  const results=await Promise.allSettled([...pendingDetails].map(async ([flag,install])=>{
+   canvas.dataset[flag]='loading';
+   try{await install()}
+   catch(error){canvas.dataset[flag]='failed';throw error}
+   if(disposed)return;
+   pendingDetails.delete(flag);
+   onProgress(totalDetails-pendingDetails.size,totalDetails);
+  }));
+  const failure=results.find(result=>result.status==='rejected');
+  if(failure)throw failure.reason;
+  detailsInstalled=true;
+  syncCarriedTool();
+  await new Promise(resolve=>{firstDraw=resolve});
+ }
  function placeBlenderFurniture(holderName,assetName,flag,scale=1){
-  const names=Array.isArray(holderName)?holderName:[holderName],holders=[];model.root.traverse(o=>{if(names.includes(o.name))holders.push(o)});const anchored=names.every(name=>holders.some(holder=>holder.name===name));canvas.dataset[flag]=anchored?'loading':'missing-anchor';if(!anchored)return;
+  const names=Array.isArray(holderName)?holderName:[holderName],holders=[];model.root.traverse(o=>{if(names.includes(o.name))holders.push(o)});const anchored=names.every(name=>holders.some(holder=>holder.name===name));if(!anchored)throw Error('Missing room anchor: '+assetName);
   const assetVersion=assetName==='wall-shelf-styling'?'bdeb37c72d3d':assetName==='bedroom-art'?'f9eff9300e4c':assetName==='bedroom-vanity'?'ca50ee5f4e35':assetName==='entry-bench'?'5d28c447fb1d':assetName==='spiral-stair'?'48d6e913ba5d':assetName==='upper-plant'?'2bd5f3bb27df':assetName==='landing-runner'?'e6b33da2f3cc':assetName==='mezzanine-rails'?'9d9097840556':assetName==='broom'?'stair-broom-20261209-r1':['bedroom-plush-rug','headboard-cove','bedroom-arc-lamp','bedroom-coat-rack'].includes(assetName)?'short-arc-20261209-r1':'whole-house-20261206';
   const url=new URL(`./assets/blender/${assetName}.glb?v=${assetVersion}`,import.meta.url).href;
   function install({scene:asset}){
@@ -160,25 +180,7 @@ export function mountRoom3D(canvas,{onObject,onToy,onBonus,onHint,onMiss,onFloor
    if(assetName==='oval-rug')model.attachRugVisual(asset);
    includeMezzanineOcclusion(asset);canvas.dataset[flag]='blender-glb';canvas.dataset.materialSurfaces=String(fineMaterials.size);
   }
-  gltfLoader.load(url,result=>{
-   // If the first pickup precedes the download, finish it with the same visible model.
-   if(assetName==='watering-can'&&carried==='watering_can')installParkedCan=()=>install(result);
-   else install(result);
-  },undefined,()=>{if(!disposed){
-   canvas.dataset[flag]='fallback';
-   if(assetName==='bedroom-art'||assetName==='wall-shelf-styling'){
-    const [part,image]=assetName==='bedroom-art'?['afternoon-arc-print','afternoon-arc-print.png']:['Fine shelf landscape print','study-shelf-landscape.png'];
-    const paper=holders[0].getObjectByName(part).material;
-    new T.TextureLoader().load(new URL('./assets/blender/'+image,import.meta.url).href,map=>{
-     if(disposed){map.dispose();return}
-     map.colorSpace=T.SRGBColorSpace;paper.map=map;paper.needsUpdate=true;
-    });
-   }
-   if(assetName==='spiral-stair'){
-    canvas.dataset.stairInfill=model.root.getObjectByName('landing-triangle-infill')?'fallback':'missing-infill';
-    canvas.dataset.infillHandrail=model.root.getObjectByName('landing-infill-round-handrail')?'fallback':'missing';
-   }
-  }});
+  pendingDetails.set(flag,async()=>install(await gltfLoader.loadAsync(url)));
  }
  placeBlenderFurniture('dressing-stool','mint-stool','stool',.9);
  placeBlenderFurniture('coffee-table-structure','coffee-table','coffeeTable');
@@ -228,10 +230,10 @@ export function mountRoom3D(canvas,{onObject,onToy,onBonus,onHint,onMiss,onFloor
  ])placeBlenderFurniture(holder,asset,flag);
  for(const [id,toy] of Object.entries(TOYS)){
   const holder=model.toys.get(id),flag=`toy${id[0].toUpperCase()}${id.slice(1)}`;
-  if(!holder){canvas.dataset[flag]='missing-anchor';continue}
+  if(!holder)throw Error('Missing toy anchor: '+id);
   if(!toy.model){canvas.dataset[flag]='procedural';continue}
-  canvas.dataset[flag]='loading';
-  gltfLoader.loadAsync(new URL(toy.model,import.meta.url).href).then(({scene:asset})=>{
+  pendingDetails.set(flag,async()=>{
+   const {scene:asset}=await gltfLoader.loadAsync(new URL(toy.model,import.meta.url).href);
    if(disposed)return;
    // In the room the toy is intact. Batch shell pieces by material for the miniature view.
    asset.updateMatrixWorld(true);
@@ -255,14 +257,14 @@ export function mountRoom3D(canvas,{onObject,onToy,onBonus,onHint,onMiss,onFloor
    const size=bounds.getSize(new T.Vector3()),scale=2/Math.max(size.x,size.y,size.z);
    display.name=`blender-crisp-${toy.shape}`;display.scale.setScalar(scale);display.position.copy(center).multiplyScalar(-scale);
    holder.add(display);canvas.dataset[flag]='blender-glb';
-  }).catch(()=>{if(!disposed)canvas.dataset[flag]='fallback'});
+  });
  }
  function placeInteractiveBed(){
   const bed=model.root.getObjectByName('bed'),oldPillow=model.root.getObjectByName('bed-pillow'),blanket=model.root.getObjectByName('bed-blanket'),pillow=model.root.getObjectByName('bed-pillow-model');
-  if(!bed||!oldPillow||!blanket||!pillow){canvas.dataset.bed='missing-anchor';return}
-  canvas.dataset.bed='loading';
+  if(!bed||!oldPillow||!blanket||!pillow)throw Error('Missing bed anchor');
   const assets=['upholstered-bed','bed-quilt-lower','bed-quilt-upper','bed-pillow'];
-  Promise.all(assets.map(name=>gltfLoader.loadAsync(new URL(`./assets/blender/${name}.glb?v=whole-house-20261206`,import.meta.url).href))).then(([base,lower,upper,cushion])=>{
+  pendingDetails.set('bed',async()=>{
+   const [base,lower,upper,cushion]=await Promise.all(assets.map(name=>gltfLoader.loadAsync(new URL(`./assets/blender/${name}.glb?v=whole-house-20261206`,import.meta.url).href)));
    if(disposed)return;
    for(const glb of [base,lower,upper,cushion]){reuseFineMaterials(glb.scene);includeMezzanineOcclusion(glb.scene)}
    for(const glb of [base,lower,upper,cushion])glb.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
@@ -278,9 +280,10 @@ export function mountRoom3D(canvas,{onObject,onToy,onBonus,onHint,onMiss,onFloor
    let bodyVolume=0;cushion.scene.traverse(o=>{if(!o.isMesh)return;o.geometry.computeBoundingBox();const score=pillowBodyScore(o.geometry.boundingBox);if(score>bodyVolume){bodyVolume=score;pillowBody=o}});
    if(pillowBody?.isMesh){pillowBody.geometry=pillowBody.geometry.clone();pillowBody.geometry.computeBoundingBox();pillowBounds=pillowBody.geometry.boundingBox;pillowMidY=(pillowBounds.min.y+pillowBounds.max.y)/2;pillowHit={x:(pillowBounds.min.x+pillowBounds.max.x)/2,z:(pillowBounds.min.z+pillowBounds.max.z)/2};pillowBaseline=Float32Array.from(pillowBody.geometry.attributes.position.array);canvas.dataset.pillowBodyVertices=String(pillowBody.geometry.attributes.position.count)}
    canvas.dataset.bed='blender-glb';canvas.dataset.blanket='closed';canvas.dataset.blanketCorner='right';canvas.dataset.pillow=pillowBody?'ready':'unavailable';
-  }).catch(()=>{if(!disposed)canvas.dataset.bed='fallback'});
+  });
  }
  placeInteractiveBed();
+ const totalDetails=pendingDetails.size;
  function bedGesture(id,hit){
   if(!['bed-focus','bed-blanket','bed-pillow'].includes(id))return false;
   const now=performance.now()/1000,near=controller.focusKey==='bed'&&controller.sample(now).distance<5.5;
@@ -372,7 +375,44 @@ export function mountRoom3D(canvas,{onObject,onToy,onBonus,onHint,onMiss,onFloor
   }return null}
  function press(e){if(![0,1,2].includes(e.button))return;trackTool(e);e.preventDefault();cancelFloorClick();canvas.focus({preventScroll:true});down={id:e.pointerId,button:e.button,x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,moved:false,mode:roomDragMode(e.button,e.shiftKey)};canvas.setPointerCapture(e.pointerId)}
  function move(e){if(down&&down.id===e.pointerId){const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.hypot(e.clientX-down.startX,e.clientY-down.startY)>5)down.moved=true;if(down.moved){if(hover)clearHover();const now=performance.now()/1000;if(down.mode==='pan'){const p=controller.sample(now),d=p.distance*Math.max(1,1.30/aspect),perPixel=2*d*Math.tan(T.MathUtils.degToRad(camera.fov/2))/Math.max(1,canvas.clientHeight);controller.pan(dx,dy,now,perPixel);canvas.dataset.dragMode='pan'}else{controller.orbit(-dx*.006,dy*.004,now);canvas.dataset.dragMode='orbit'}view(now)}down.x=e.clientX;down.y=e.clientY;return}const hit=pick(e),id=hit?.action||hit?.toy||hit?.bonus||hit?.inspect||(hit?.floor&&controller.focusKey?'floor':null);canvas.style.cursor=carried?(id==='plant'||id==='dust'||id===carried?'pointer':'crosshair'):id?'pointer':'grab';if(id!==hover){hover=id;onHint?.(hit)}}
- function release(e){if(!down||e.pointerId!==down.id)return;const click=!down.moved&&down.button===0&&e.type==='pointerup';down=null;if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId);if(click){const hit=pick(e);if(state?.heldTool){const target=state.heldTool==='watering_can'?'plant':'dust';if(hit?.action===state.heldTool)onObject?.(state.heldTool);else if(hit?.action===target||(target==='plant'&&hit?.toy==='gardenia'))onObject?.(target);else onHint?.({error:target==='plant'?'拿着花洒，点击花盆区域浇灌。':'拿着扫把，点击二楼卧室的清扫区域。'});return}if(hit?.toy)onToy?.(hit.toy);else if(hit?.bonus)onBonus?.(hit.bonus);else if(['bed-focus','bed-blanket','bed-pillow'].includes(hit?.action))bedGesture(hit.action,hit);else if(detailDrawers[hit?.action])activateDetailDrawer(hit.action);else if(hit?.action){if(activateObject(hit.action)==='action'){grabCursor=hit.action==='watering_can'?pointer:null;try{onObject?.(hit.action,hit.side)}finally{grabCursor=null}}}else if(hit?.inspect)focusObject(hit.inspect);else if(hit?.floor&&(controller.focusKey||controller.sample(performance.now()/1000).distance<14)){floorClickTimer=setTimeout(()=>{floorClickTimer=null;onFloor?.()},320)}else onMiss?.()}}
+ function stepBackFromFloor(){
+  floorClickTimer=null;
+  if(state?.screen!=='room'||state.activeToy)return;
+  const zone=controller.parentZone;
+  if(zone)focusZone(zone);
+  else onFloor?.();
+ }
+ function release(e){
+  if(!down||e.pointerId!==down.id)return;
+  const click=!down.moved&&down.button===0&&e.type==='pointerup';
+  down=null;
+  if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId);
+  if(!click)return;
+  const hit=pick(e);
+  if(hit?.floor&&(controller.focusKey||(!state?.heldTool&&controller.sample(performance.now()/1000).distance<14))){
+   // A second press cancels this return so a double-click can choose its own region.
+   floorClickTimer=setTimeout(stepBackFromFloor,320);
+   return;
+  }
+  if(state?.heldTool){
+   const target=state.heldTool==='watering_can'?'plant':'dust';
+   if(hit?.action===state.heldTool)onObject?.(state.heldTool);
+   else if(hit?.action===target||(target==='plant'&&hit?.toy==='gardenia'))onObject?.(target);
+   else onHint?.({error:target==='plant'?'拿着花洒，点击花盆区域浇灌。':'拿着扫把，点击二楼卧室的清扫区域。'});
+   return;
+  }
+  if(hit?.toy)onToy?.(hit.toy);
+  else if(hit?.bonus)onBonus?.(hit.bonus);
+  else if(['bed-focus','bed-blanket','bed-pillow'].includes(hit?.action))bedGesture(hit.action,hit);
+  else if(detailDrawers[hit?.action])activateDetailDrawer(hit.action);
+  else if(hit?.action){
+   if(activateObject(hit.action)==='action'){
+    grabCursor=hit.action==='watering_can'?pointer:null;
+    try{onObject?.(hit.action,hit.side)}finally{grabCursor=null}
+   }
+  }else if(hit?.inspect)focusObject(hit.inspect);
+  else onMiss?.();
+ }
  function doubleClick(e){if(e.button!==0)return;const hit=pick(e);if(!hit?.floor||!hit.point)return;e.preventDefault();cancelFloorClick();focusZone(roomFloorZone(hit.point))}
  function wheel(e){clearHover();e.preventDefault();controller.zoom(e.deltaY*.008,performance.now()/1000);view()}
  function key(e){if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key))return;e.preventDefault();if(e.key==='Home')home();else{controller.orbit(e.key==='ArrowLeft'?.1:e.key==='ArrowRight'?-.1:0,e.key==='ArrowUp'?-.08:e.key==='ArrowDown'?.08:0,performance.now()/1000);view()}}
@@ -381,7 +421,29 @@ export function mountRoom3D(canvas,{onObject,onToy,onBonus,onHint,onMiss,onFloor
  function clearHover(){hover=null;onHint?.(null)}
  const handlers={pointerleave:clearHover,pointerdown:press,pointermove:move,pointerup:release,pointercancel:release,lostpointercapture:release,dblclick:doubleClick,wheel,keydown:key,contextmenu:context};for(const[k,fn]of Object.entries(handlers))canvas.addEventListener(k,fn,{passive:false});
  const observer=new ResizeObserver(resize);observer.observe(canvas);resize();canvas.dataset.renderer='three-webgl-room';canvas.dataset.revision=document.body.dataset.interface;canvas.dataset.lighting='cel-window-sun-practical';canvas.dataset.style='sage-ivory-pbr';canvas.dataset.atmosphere='day';
- function animate(now){if(disposed)return;const dt=last?Math.min((now-last)/1000,.05):.016;last=now;if(!document.hidden){
+ // Project the stars through the same camera as the clickable meshes.
+ const basket=model.root.getObjectByName('hanging-basket');
+ const guideTargets={
+  floor:[model.root,new T.Vector3(3.55,.04,2.55)],
+  basket:[basket,new T.Vector3(.06,1.48,-.06)],
+  pillow:[model.actions.get('basket_pillow'),new T.Vector3()],
+  koi:[model.toys.get('koi'),new T.Vector3()]
+ };
+ const guidePoint=new T.Vector3();
+ function drawGuide(){
+  const step=firstFind?.step;
+  if(!step)return;
+  const [node,point]=guideTargets[step];
+  // Replay the guide without removing a saved koi from the collection.
+  if(step==='koi')node.visible=true;
+  node.localToWorld(guidePoint.copy(point)).applyMatrix4(camera.matrixWorldInverse);
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  const pixelsPerMeter=h*camera.projectionMatrix.elements[5]/(2*Math.max(camera.near,-guidePoint.z));
+  guidePoint.applyMatrix4(camera.projectionMatrix);
+  const x=Math.abs(guidePoint.z)>1?-1:Math.round((1+guidePoint.x)*w/2);
+  firstFind.place(x,Math.round((1-guidePoint.y)*h/2),w,h,pixelsPerMeter);
+ }
+ function animate(now){if(disposed)return;const dt=last?Math.min((now-last)/1000,.05):.016;last=now;if(detailsInstalled&&!document.hidden&&!renderer.getContext().isContextLost()){
   if(state)model.update(state,dt);
   for(const drawer of Object.values(detailDrawers))if(drawer.node){const target=drawer.open?drawer.travel:0;drawer.node.position.z+=(target-drawer.node.position.z)*(1-Math.exp(-12*dt));if(Math.abs(target-drawer.node.position.z)<.0002)drawer.node.position.z=target}
   const pose=bedMotion.sample(dt);
@@ -395,8 +457,9 @@ export function mountRoom3D(canvas,{onObject,onToy,onBonus,onHint,onMiss,onFloor
    attr.needsUpdate=true;pillowBody.geometry.computeVertexNormals();pillowBody.geometry.computeBoundingSphere();
    canvas.dataset.pillowDentAmount=pose.dent.toFixed(3);canvas.dataset.pillowDentPeak=String(Math.max(Number(canvas.dataset.pillowDentPeak||0),pose.dent));if(pose.dent<.01)canvas.dataset.pillow='ready';
   }previousDent=pose.dent;
-  lighting(now/1000);view(now/1000);poseCarriedTool();renderer.render(scene,camera);if(carried==='watering_can')drawCarriedCan();else if(carried){renderer.autoClear=false;renderer.clearDepth();renderer.render(toolOverlay,camera);renderer.autoClear=true}
+  lighting(now/1000);view(now/1000);drawGuide();poseCarriedTool();renderer.render(scene,camera);if(carried==='watering_can')drawCarriedCan();else if(carried){renderer.autoClear=false;renderer.clearDepth();renderer.render(toolOverlay,camera);renderer.autoClear=true}
+  if(firstDraw){firstDraw();firstDraw=null}
  }frame=requestAnimationFrame(animate)}frame=requestAnimationFrame(animate);
  const lose=e=>{e.preventDefault();onHint?.({error:'三维画面暂时中断，可从「怎么找？」开启键盘探索。'})};canvas.addEventListener('webglcontextlost',lose);
- return{update(next){if(state&&state.attemptId!==next.attemptId)resetScene();state=next;syncCarriedTool();Object.assign(canvas.dataset,{gardeniaBloomed:String(next.gardeniaBloomed),gardeniaPicked:String(next.toys.gardenia.found),cleaned:String(next.tasks.sweep==='done')});canvas.dataset.found=String(Object.values(next.toys).filter(t=>t.found).length)},setAtmosphere(id,immediate=false){atmosphere.select(id,performance.now()/1000,immediate);canvas.dataset.atmosphere=id},home,focusZone,focusObject,activateObject,activateDetailDrawer,resetScene,bedGesture,getLightStatus:model.getLightStatus,destroy(){disposed=true;if(carried){const h=toolHomes.get(carried);h.parent.add(h.node)}window.removeEventListener('pointermove',trackTool);cancelFloorClick();cancelAnimationFrame(frame);observer.disconnect();for(const[k,fn]of Object.entries(handlers))canvas.removeEventListener(k,fn);canvas.removeEventListener('webglcontextlost',lose);const gs=new Set(),ms=new Set();scene.traverse(o=>{if(o.geometry)gs.add(o.geometry);if(o.material)ms.add(o.material);if(o.isInstancedMesh)o.dispose();if(o.shadow)o.shadow.dispose()});for(const g of gs)g.dispose();const textures=new Set();for(const m of ms){for(const key of ['map','bumpMap','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap','gradientMap'])if(m[key])textures.add(m[key]);m.dispose()}for(const t of textures)t.dispose();scene.environment=null;environment.dispose();renderer.dispose()}};
+ return{loadDetails,update(next){if(state&&state.attemptId!==next.attemptId)resetScene();state=next;if(detailsInstalled)syncCarriedTool();Object.assign(canvas.dataset,{gardeniaBloomed:String(next.gardeniaBloomed),gardeniaPicked:String(next.toys.gardenia.found),cleaned:String(next.tasks.sweep==='done')});canvas.dataset.found=String(Object.values(next.toys).filter(t=>t.found).length)},setAtmosphere(id,immediate=false){atmosphere.select(id,performance.now()/1000,immediate);canvas.dataset.atmosphere=id},home,focusZone,focusObject,activateObject,activateDetailDrawer,resetScene,bedGesture,getLightStatus:model.getLightStatus,destroy(){disposed=true;if(carried){const h=toolHomes.get(carried);h.parent.add(h.node)}window.removeEventListener('pointermove',trackTool);cancelFloorClick();cancelAnimationFrame(frame);observer.disconnect();for(const[k,fn]of Object.entries(handlers))canvas.removeEventListener(k,fn);canvas.removeEventListener('webglcontextlost',lose);const gs=new Set(),ms=new Set();scene.traverse(o=>{if(o.geometry)gs.add(o.geometry);if(o.material)ms.add(o.material);if(o.isInstancedMesh)o.dispose();if(o.shadow)o.shadow.dispose()});for(const g of gs)g.dispose();const textures=new Set();for(const m of ms){for(const key of ['map','bumpMap','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap','gradientMap'])if(m[key])textures.add(m[key]);m.dispose()}for(const t of textures)t.dispose();scene.environment=null;environment.dispose();renderer.dispose()}};
 }
