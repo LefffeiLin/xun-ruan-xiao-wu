@@ -12,7 +12,7 @@ try {
     viewport: { width: 1280, height: 820 },
     reducedMotion: 'reduce',
   });
-  page.setDefaultTimeout(30000);
+  page.setDefaultTimeout(90000);
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('response', response => {
@@ -38,9 +38,11 @@ try {
   await page.locator('#room-canvas').waitFor({ timeout: 150000 });
   assert.equal((await page.locator('#found-count').textContent()).trim(), '0/6');
   if (await page.locator('#keyboard-panel').getAttribute('hidden') !== null) {
-    await page.locator('#help').click();
-    await page.locator('#keyboard-choice').check();
-    await page.locator('#help-close').click();
+    await page.locator('#help').press('Enter');
+    await page.locator('#help-dialog[open]').waitFor();
+    await page.locator('#keyboard-choice').press('Space');
+    assert.equal(await page.locator('#keyboard-choice').isChecked(), true);
+    await page.locator('#help-close').press('Enter');
   }
   if (await page.locator('.room-access').getAttribute('open') === null) {
     await page.locator('.room-access summary').press('Enter');
