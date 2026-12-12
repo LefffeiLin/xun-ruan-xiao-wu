@@ -11,6 +11,7 @@ try {
   const page = await browser.newPage({
     viewport: { width: 1280, height: 820 },
     reducedMotion: 'reduce',
+    deviceScaleFactor: 0.65,
   });
   page.setDefaultTimeout(90000);
   const errors = [];
@@ -35,7 +36,8 @@ try {
     await page.getByRole('button', { name: reply, exact: true }).click();
   }
   if (expectedVersion === 'room-hints-20261212-r4') await page.locator('#guide-skip').click();
-  await page.locator('#room-canvas').waitFor({ timeout: 150000 });
+  // The older build exposes the canvas before its models and camera are ready.
+  await page.locator('#room-canvas[data-focus][data-distance]').waitFor({ timeout: 150000 });
   assert.equal((await page.locator('#found-count').textContent()).trim(), '0/6');
   if (await page.locator('#keyboard-panel').getAttribute('hidden') !== null) {
     await page.locator('#help').press('Enter');
