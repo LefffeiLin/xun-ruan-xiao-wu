@@ -1,0 +1,106 @@
+name: Review site CI and deployment
+run-name: "Review site / ${{ inputs.review_commit }}"
+on:
+  workflow_dispatch:
+    inputs:
+      review_commit:
+        description: Full commit SHA to deploy to /review/
+        required: true
+        type: string
+      interface:
+        description: Expected interface ID
+        required: true
+        type: choice
+        options:
+          - room-hints-20261212-r4
+          - room-hand-camera-20261211-r1
+
+permissions:
+  contents: read
+concurrency:
+  group: review-pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    outputs:
+      entry-sha: ${{ steps.build.outputs.entry-sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Assemble the live site and review candidate
+        id: build
+        env:
+          REVIEW_COMMIT: ${{ inputs.review_commit }}
+          LIVE_COMMIT: 9b8f30350872506c2384e8ca9f8b38b581ee8bdc
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$REVIEW_COMMIT" =~ ^[a-f0-9]{40}$ ]]
+          git cat-file -e "$REVIEW_COMMIT^{commit}"
+          mkdir -p _site/review
+          git archive "$LIVE_COMMIT" | tar -x -C _site
+          git archive "$REVIEW_COMMIT" | tar -x -C _site/review --exclude=.github
+          grep -q 'id="start"' _site/review/index.html
+          printf 'entry-sha=%s\n' "$(sha256sum _site/review/index.html | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+      - name: Install pinned browser dependency
+        run: |
+          npm ci --prefix .github/review
+          .github/review/node_modules/.bin/playwright install --with-deps chromium
+      - name: Play and squeeze a toy before deployment
+        env:
+          INTERFACE: ${{ inputs.interface }}
+          ENTRY_SHA: ${{ steps.build.outputs.entry-sha }}
+        run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 --directory _site &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          curl --retry 8 --retry-connrefused --fail --silent http://127.0.0.1:8080/review/ --output /dev/null
+          node .github/review/smoke.mjs http://127.0.0.1:8080/review/ "$INTERFACE" "$ENTRY_SHA"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy-and-smoke:
+    needs: build-and-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: pages
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm ci --prefix .github/review
+          .github/review/node_modules/.bin/playwright install --with-deps chromium
+      - name: Verify the deployed build and squeeze a toy
+        env:
+          SITE_URL: ${{ steps.pages.outputs.page_url }}
+          INTERFACE: ${{ inputs.interface }}
+          ENTRY_SHA: ${{ needs.build-and-check.outputs.entry-sha }}
+        run: |
+          REVIEW_URL="${SITE_URL%/}/review/?build=$ENTRY_SHA"
+          for attempt in $(seq 1 20); do
+            if curl --silent --fail "$REVIEW_URL" --output /tmp/review-entry.html &&
+              echo "$ENTRY_SHA  /tmp/review-entry.html" | sha256sum --check; then break; fi
+            sleep 6
+          done
+          node .github/review/smoke.mjs "$REVIEW_URL" "$INTERFACE" "$ENTRY_SHA"
